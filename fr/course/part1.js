@@ -83,7 +83,7 @@ G는 “제”, J는 “지”예요. 영어와 반대로 들려서 자주 틀�
 +le vent|르 방|바람
 +le pont|르 뽕|다리
 +la main|라 맹|손
-+brun|브헝|갈색의
++brun|브행|갈색의
 +l'homme|롬|남자, 사람
 +les amis|레 자미|친구들
 +haut|오|높은

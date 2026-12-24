@@ -125,7 +125,7 @@ faire를 effectuer, réaliser, commettre, 많은 beaucoup de를 de nombreux, une
 ?“한발 양보하다”는?|mettre de l'eau dans son vin|poser un lapin|avoir le cafard
 #40-5
 한 단어에 여러 뜻이 있으면 옆에 오는 말로 정해요. une pièce는 방, 동전, 연극, 부품이고, un cours는 수업, 흐름, 시세예요. la portée는 거리, 의미, 새끼 한 배예요.
-특히 apparemment, éventuellement(혹시, 경우에 따라), actuellement(지금)은 영어와 뜻이 달라 자주 속아요.
+특히 éventuellement(혹시, 경우에 따라), actuellement(지금)은 영어와 뜻이 달라 자주 속아요.
 -Je viendrai éventuellement.|혹시 갈 수도 있어요.
 -Actuellement, il vit à Lille.|그는 지금 릴에 살아요.
 -une pièce en trois actes|3막짜리 연극

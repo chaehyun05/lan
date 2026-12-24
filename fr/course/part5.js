@@ -124,7 +124,7 @@ hier는 지금 기준, la veille는 과거 어느 날 기준이에요. demain과
 #34-5
 남의 말을 옮길 때 앞 동사가 과거면 뒤의 시제도 한 단계 뒤로 가요. 현재는 반과거, 복합과거는 대과거, 미래는 조건법이 돼요. 이야기에서는 배경(반과거), 사건(복합과거), 그 전 일(대과거) 세 층을 섞어요.
 ~Le rendez-vous manqué
-~~Hier, j'avais rendez-vous avec Claire à midi. J'étais en avance et je regardais les gens passer. À midi et demi, elle n'était toujours pas là. Je l'ai appelée. Elle m'a dit qu'elle m'attendait depuis une heure… dans un autre café qui portait le même nom ! Elle m'avait pourtant envoyé l'adresse la veille, mais je ne l'avais pas lue.
+~~Hier, j'avais rendez-vous avec Claire à midi. J'étais en avance et je regardais les gens passer. À midi et demi, elle n'était toujours pas là. Je l'ai appelée. Elle m'a dit qu'elle m'attendait depuis une demi-heure… dans un autre café qui portait le même nom ! Elle m'avait pourtant envoyé l'adresse la veille, mais je ne l'avais pas lue.
 -Il a dit qu'il viendrait.|그는 오겠다고 말했어요.
 ?두 사람이 못 만난 이유는?|이름이 같은 다른 카페에 있어서|시간을 잘못 알아서|클레르가 늦어서
 ?Il a dit : « Je suis fatigué. » →|Il a dit qu'il était fatigué.|Il a dit qu'il est été fatigué.|Il a dit qu'il sera fatigué.

@@ -394,7 +394,7 @@ la pièce는 방 하나하나, la chambre는 자는 방이에요.
 !집주인에게 고장 하나를 알리고 와 달라고 부탁하는 문자를 쓰세요.
 @19
 +le métro|르 메트호|지하철
-+le tramway|르 트하뫠|노면 전차
++le tramway|르 트하뭬|노면 전차
 +l'arrêt|라헤|정류장
 +la station|라 쓰따씨옹|지하철역
 +la gare|라 갸흐|기차역
@@ -424,7 +424,7 @@ la pièce는 방 하나하나, la chambre는 자는 방이에요.
 ?“자전거로”는?|à vélo|en vélo avec|dans vélo
 ?valider le ticket은?|표를 기계에 찍다|표를 환불하다|표를 잃어버리다
 #19-2
-지하철은 노선 번호와 종점 이름으로 방향을 찾아요. la ligne 4, direction Montrouge처럼요. 환승은 la correspondance, 갈아타다는 changer예요.
+지하철은 노선 번호와 종점 이름으로 방향을 찾아요. la ligne 4, direction Bagneux처럼요. 환승은 la correspondance, 갈아타다는 changer예요.
 기차표에서는 la voiture(호차), la place(좌석), la voie(승강장)를 확인하세요. 표는 검표가 끝날 때까지 갖고 있어야 해요.
 -Prenez la ligne quatre, direction nord.|4호선 북쪽 방향을 타세요.
 -Il faut changer où ?|어디서 갈아타야 해요?

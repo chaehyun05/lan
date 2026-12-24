@@ -73,7 +73,7 @@ me, te, se, nous, vous, se가 주어에 맞춰 바뀌고 동사 바로 앞에 �
 +remercier||감사하다
 +téléphoner à||~에게 전화하다
 +plaire à||~의 마음에 들다
-+manquer à||~가 그리워하다
++manquer à||~에게 그리움을 주다 (Tu me manques 네가 그리워)
 +le cadeau||선물
 #24-1
 직접목적보어는 동사가 바로 받는 것이에요. le(그·그것, 남성), la(그녀·그것, 여성), l'(모음 앞), les(그들·그것들), 그리고 me, te, nous, vous예요.
