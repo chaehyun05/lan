@@ -106,16 +106,17 @@ let pgs=null;const makeCh=async(ns,an,name,btn)=>{btn.disabled=true;try{pgs=pgs|
 // 옆 목차
 const idx=()=>{const go=(id,t,c='')=>`<button class="${c}" data-to="${id}">${t}</button>`,secs=c=>[...$('view').querySelectorAll('section[id]')].filter(s=>s.querySelector('h3')).map(s=>go(s.id,s.querySelector('h3').textContent,c)).join('');let h='';
  if(view=='day')for(const [t,a,z] of [['히라가나',1,10],['가타카나',11,14],['여행 회화',15,30]])h+=`<div class="${cls(a)}"><h2>${t}</h2>${DAYS.slice(a-1,z).map(o=>`<a href="#day-${o.d}" class="${ok(o.d)?'ok':''}" ${o.d==day?'aria-current="page"':''}><b>${o.d}</b>${o.t}</a>${o.d==day?(chars(o).length?go('pad','따라 쓰기','sub'):'')+secs('sub'):''}`).join('')}</div>`;
- else if(view=='chap')h+=STEPS.map((s,i)=>`<details class="${scl(i)}" ${s.c.includes(chn)?'open':''}><summary>${i+1}단계 ${s.t}<small>${s.c.filter(cok).length}/${s.c.length}</small></summary>${s.c.map(n=>`<a href="#ch-${n}" class="${cok(n)?'ok':''}" ${n==chn?'aria-current="page"':''}><b class="cn">${n>97?'+'+(n-97):n}</b><span>${T(CB[n].t)}</span></a>`+(n==chn?secs('sub'):'')).join('')}</details>`).join('');
+ else if(view=='chap'||view=='home')h+=STEPS.map((s,i)=>`<details class="${scl(i)}" data-pt="${i}"><summary>${i+1}단계 ${s.t}<small>${s.c.filter(cok).length}/${s.c.length}</small></summary>${s.c.map(n=>`<a href="#ch-${n}" class="${cok(n)?'ok':''}" ${n==chn&&view=='chap'?'aria-current="page"':''}><b class="cn">${n>97?'+'+(n-97):n}</b><span>${T(CB[n].t)}</span></a>`+(n==chn&&view=='chap'?secs('sub'):'')).join('')}</details>`).join('');
  else if(view=='words')h=`<h2>단어장</h2>`+[['','모든 단계'],['my','내가 추가한 단어'],...GR].map(g=>`<button data-gr="${g[0]}" ${String(g[0])===vf.d?'aria-current="true"':''}>${g[1]}</button>`).join('');
- else h=`<h2>${{kana:'글자표',words:'단어장',book:'회화집',pdf:'PDF 저장',n2:'N2까지'}[view]}</h2>${view=='kana'?go('pad','듣고 따라 쓰기'):''}${secs('')}`;
- const e=$('idx'),y=e.scrollTop;e.innerHTML=h;e.scrollTop=y};
+ else h=`<h2>${{kana:'글자표',words:'단어장',book:'표현 찾기',pdf:'문제집',n2:'JLPT N2'}[view]}</h2>${view=='kana'?go('pad','듣고 따라 쓰기'):''}${secs('')}`;
+ LAN_SIDE($('idx'),h,view=='chap'?chn:'')};
+const homeView=()=>{const c=CB[cnext()];return LAN_START({sub:'하루에 한 장. 읽고, 따라 쓰고, 문제를 풀어요.',items:[{n:c.n>97?'+'+(c.n-97):c.n,t:T(c.t),h:'#ch-'+c.n,d:cok(c.n)}],parts:STEPS.map((s,i)=>({t:`${i+1}단계 ${s.t} (${s.k})`,d:s.c.filter(cok).length,n:s.c.length,h:'#ch-'+(s.c.find(n=>!cok(n))||s.c[0])})),tip:'<b>일본어가 처음이라면</b><p>먼저 <a href="#kana">글자표</a>를 보세요. 급하게 여행을 간다면 <a href="#today">여행 30일</a>부터 하세요.</p>'})};
 const menu=o=>{$('idx').classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o)};
-const after={chap(){exer();review()},kana(){anim()},day(){quiz();talk();if(chars(DAYS[day-1]).length)anim()},words(){$('vd').value=vf.d;$('vk').value=vf.k;vlist();card()},book:()=>res(),pdf(){},n2(){}};
-const render=()=>{sn=0;document.body.className=view=='chap'?scl(stepOf(chn)):view=='day'?cls(day):view=='kana'?(set=='h'?'hi':'kt'):view=='pdf'?'hi':'ta';document.body.classList.toggle('nofu',!opt.fu);document.body.classList.toggle('nohg',!opt.hg);$('view').innerHTML={chap:chapView,kana:kanaView,day:dayView,words:wordsView,book:bookView,pdf:pdfView,n2:road}[view]();after[view]();strip();
- const n={kana:0,chap:1,words:2,book:3,day:4,pdf:5,n2:6}[view];[...$('tabs').children].forEach((a,i)=>{if(i==n){a.setAttribute('aria-current','page');$('tabs').scrollLeft=a.offsetLeft-40}else a.removeAttribute('aria-current')});
+const after={home(){},chap(){exer();review()},kana(){anim()},day(){quiz();talk();if(chars(DAYS[day-1]).length)anim()},words(){$('vd').value=vf.d;$('vk').value=vf.k;vlist();card()},book:()=>res(),pdf(){},n2(){}};
+const render=()=>{sn=0;document.body.className=view=='chap'?scl(stepOf(chn)):view=='day'?cls(day):view=='kana'?(set=='h'?'hi':'kt'):view=='pdf'?'hi':'ta';document.body.classList.toggle('nofu',!opt.fu);document.body.classList.toggle('nohg',!opt.hg);$('view').innerHTML={home:homeView,chap:chapView,kana:kanaView,day:dayView,words:wordsView,book:bookView,pdf:pdfView,n2:road}[view]();after[view]();strip();
+ const n={home:0,chap:1,pdf:2,words:3,book:4,kana:5,day:6,n2:7}[view];[...$('tabs').children].forEach((a,i)=>{if(i==n){a.setAttribute('aria-current','page');$('tabs').scrollLeft=a.offsetLeft-40}else a.removeAttribute('aria-current')});
  const c=$('idx').querySelector('[aria-current]');if(c&&(view=='day'||view=='chap'))$('idx').scrollTop=c.offsetTop-120};
-const route=()=>{const h=location.hash.slice(1),m=/^day-(\d+)$/.exec(h);const mc=/^ch-(\d+)$/.exec(h);deck=null;if(syn)syn.cancel();if(mc&&CB[mc[1]]){view='chap';if(+mc[1]!=chn){ans={};rev=null}chn=+mc[1]}else if(h=='next'){view='chap';chn=cnext();ans={};rev=null}else if(m&&DAYS[m[1]-1]){view='day';if(+m[1]!=day){q=null;shown={}}day=+m[1]}else if(h=='today'){view='day';day=today();q=null;shown={}}else view={words:'words',phrases:'book',pdf:'pdf',n2:'n2',kana:'kana'}[h]||'kana';ink=[];render()};
+const route=()=>{const h=location.hash.slice(1),m=/^day-(\d+)$/.exec(h);const mc=/^ch-(\d+)$/.exec(h);deck=null;if(syn)syn.cancel();if(mc&&CB[mc[1]]){view='chap';if(+mc[1]!=chn){ans={};rev=null}chn=+mc[1]}else if(h=='next'){view='chap';chn=cnext();ans={};rev=null}else if(m&&DAYS[m[1]-1]){view='day';if(+m[1]!=day){q=null;shown={}}day=+m[1]}else if(h=='today'){view='day';day=today();q=null;shown={}}else view={words:'words',phrases:'book',pdf:'pdf',n2:'n2',kana:'kana'}[h]||'home';ink=[];render()};
 addEventListener('hashchange',()=>{menu(false);route();scrollTo(0,0)});
 const close=()=>{$('big').hidden=true;menu(false)};
 document.addEventListener('click',e=>{const hid=e.target.closest('.hide');if(hid){hid.classList.remove('hide');return}
@@ -159,6 +160,5 @@ let pen=0;const pt=e=>{const r=$('bd').getBoundingClientRect();return ((e.client
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#bd'))return;if(!ink.length)$('an').innerHTML='';pen=1;ink.push(pt(e));redraw()});
 document.addEventListener('pointermove',e=>{if(pen){ink[ink.length-1]+=' '+pt(e);redraw()}});
 for(const n of['pointerup','pointercancel'])addEventListener(n,()=>pen=0);
-if(!location.hash&&Object.keys(cfin).concat(Object.keys(cs)).length)history.replaceState(null,'','#ch-'+cnext());else if(!location.hash&&Object.keys(fin).concat(Object.keys(done)).length)history.replaceState(null,'','#day-'+today());
 route();
 }

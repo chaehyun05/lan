@@ -1,6 +1,6 @@
 {
 const $=i=>document.getElementById(i),KEY='lan-es-v1';
-const K=COURSE,S={day:1,tab:'course',step:'w',sec:'d1',done:{},star:[],mine:[],cid:'1-1',cstep:'l',cdone:{},path:'rec',wsrc:'c',wp:1};
+const K=COURSE,S={day:1,tab:'today',step:'w',sec:'d1',done:{},star:[],mine:[],cid:'1-1',cstep:'l',cdone:{},path:'rec',wsrc:'c',wp:1};
 try{const j=JSON.parse(localStorage.getItem(KEY));if(j){S.done=j.done||{};S.star=j.star||[];S.mine=j.mine||[];S.cdone=j.cdone||{};S.path=j.path==='toc'?'toc':'rec'}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({done:S.done,star:S.star,mine:S.mine,cdone:S.cdone,path:S.path}))}catch(e){}};
 const today=()=>(DAYS.find(d=>!S.done[d.n])||DAYS[0]).n;S.day=today();S.sec='d'+S.day;
@@ -20,29 +20,30 @@ function speak(t,r=.9){$('av').textContent='';return new Promise((ok,no)=>{const
 /* 머리와 목차 */
 const COL=[['#1d4fa3','#f4b62c','#c8441f'],['#c8441f','#1d4fa3','#f4b62c'],['#0c7a78','#f4b62c','#1d4fa3'],['#e0951a','#c8441f','#0c7a78'],['#6b3fa0','#f4b62c','#1d4fa3'],['#a3264f','#f4b62c','#0c7a78'],['#23407c','#c8441f','#f4b62c'],['#3f6b1f','#f4b62c','#c8441f']];
 const tile=w=>{const[a,b,c]=COL[w];return `<svg viewBox="-26 -26 52 52" aria-hidden="true"><path fill="#fff" d="M-26-26h52v52h-52z"/>${[0,90,180,270].map(r=>`<g transform="rotate(${r})"><path d="M0 0C9-7 9-17 0-24C-9-17-9-7 0 0Z" fill="${a}"/><path d="M26-26V-13A13 13 0 0 1 13-26Z" fill="${c}"/><path d="M4-4C10-6 15-11 16-16C11-15 6-10 4-4Z" fill="${b}"/></g>`).join('')}</svg>`};
-const TABS=[['abc','알파벳'],['course','교재'],['study','28일 여행'],['book','28일 문제집'],['words','단어장'],['find','표현 찾기'],['dele','DELE B1']];
+const TABS=[['today','오늘 공부'],['course','강의'],['book','문제집'],['words','단어장'],['find','표현 찾기'],['abc','알파벳'],['study','여행 28일'],['dele','DELE B1']];
 function chrome(){
  const t=cnext(),c=K.secs.filter(x=>S.cdone[x.id]).length,full=h=>h.s.every(x=>S.cdone[x.id]);
  $('wall').innerHTML=K.chaps.map(h=>full(h)?tile(h.p.no-1):'<i></i>').join('');
- $('cnt').textContent=c===K.secs.length?'모든 과를 마쳤어요. 틀린 과부터 다시 봐요.':`오늘 할 과는 ${t.id} ${t.t}. ${K.secs.length}과 중 ${c}과를 마쳤어요.`;
+ $('cnt').textContent=c===K.secs.length?`${c}과를 모두 마쳤어요!`:`오늘 할 분량은 ${t.id} ${t.t}. ${K.secs.length}과 중 ${c}과를 끝냈어요.`;
  $('tabs').innerHTML=TABS.map(x=>`<button data-go="${x[0]}" ${S.tab===x[0]?'aria-current="page"':''}>${x[1]}</button>`).join('');
- const has=['study','book','words','course'].includes(S.tab);$('body').classList.toggle('wide',!has);$('side').hidden=!has;if(!has)return;
- if(S.tab==='course'||(S.tab==='words'&&S.wsrc==='c'))return cside();
+ const has=['today','study','book','words','course'].includes(S.tab);$('body').classList.toggle('wide',!has);$('side').hidden=!has;if(!has)return;
+ if(S.tab==='today'||S.tab==='course'||(S.tab==='words'&&S.wsrc==='c'))return cside();
  const cur=S.tab==='book'?S.sec:S.tab==='study'?'d'+S.day:'';
  const lk=(id,ic,tx)=>`<a href="#${S.tab}-${id}" class="${id===cur?'on':''}" ${id===cur?'aria-current="true"':''}>${ic}<span>${tx}</span></a>`;
  const extra=l=>S.tab==='book'?l.map(id=>BOOK.sections.find(s=>s.id===id)).map(s=>lk(s.id,`<i>${s.start}</i>`,s.t)).join(''):'';
  const y=$('side').scrollTop,open=innerWidth>820;
- $('side').innerHTML=`<details ${open?'open':''}><summary>목차에서 고르기</summary><nav aria-label="목차">${extra(['cover','guide','alpha','sound'])}${S.tab==='words'&&S.mine.length?lk('mine','<i>＋</i>','내가 추가한 단어'):''}${WEEKS.map((w,i)=>`<h3>${i+1}주 ${w.t}</h3>`+DAYS.slice(i*7,i*7+7).filter(d=>S.tab!=='words'||!d.test).map(d=>lk('d'+d.n,S.done[d.n]?tile(i):`<i>${d.n}</i>`,S.done[d.n]?`${d.n}일 ${d.t}`:d.t)).join('')).join('')}${S.tab==='book'?'<h3>뒤쪽</h3>':''}${extra(['ans','words','card'])}</nav></details>`;
+ LAN_SIDE($('side'),`<details ${open?'open':''}><summary>목차에서 고르기</summary><nav aria-label="목차">${extra(['cover','guide','alpha','sound'])}${S.tab==='words'&&S.mine.length?lk('mine','<i>＋</i>','내가 추가한 단어'):''}${WEEKS.map((w,i)=>`<details data-pt="w${i}"><summary>${i+1}주 ${w.t}</summary>`+DAYS.slice(i*7,i*7+7).filter(d=>S.tab!=='words'||!d.test).map(d=>lk('d'+d.n,S.done[d.n]?tile(i):`<i>${d.n}</i>`,S.done[d.n]?`${d.n}일 ${d.t}`:d.t)).join('')+'</details>').join('')}${S.tab==='book'?'<h3>뒤쪽</h3>':''}${extra(['ans','words','card'])}</nav></details>`,cur);
  $('side').scrollTop=y;
 }
 function cside(){const w=S.tab==='words',cur=K.get(S.cid),open=innerWidth>820,y=$('side').scrollTop,ps=w?K.parts:K.PATH[S.path].map(n=>K.parts[n-1]);
- $('side').innerHTML=`<details ${open?'open':''}><summary>목차에서 고르기</summary><nav aria-label="목차">${w?'':`<label style="font-size:14px">순서 <select id="path" style="width:100%"><option value="rec">추천 (시험 먼저)</option><option value="toc" ${S.path==='toc'?'selected':''}>목차 순서</option></select></label>`}${ps.map(p=>`<h3>${p.no}부 ${p.t}</h3>`+p.ch.map(c=>{const on=!w&&c===cur.c,f=c.s.every(s=>S.cdone[s.id]);return`<a href="#${w?'words-c'+c.no:'course-'+c.s[0].id}" ${on?'style="font-weight:700"':''}>${f?tile(p.no-1):`<i>${c.no}</i>`}<span>${c.t}</span></a>`+(on?c.s.map(s=>`<a href="#course-${s.id}" class="sub ${s===cur?'on':''}" ${s===cur?'aria-current="true"':''}><span>${s.id} ${s.t}${S.cdone[s.id]?' ✓':''}</span></a>`).join(''):'')}).join('')).join('')}</nav></details>`;
+ LAN_SIDE($('side'),`<details ${open?'open':''}><summary>목차에서 고르기</summary><nav aria-label="목차">${w?'':`<label style="font-size:14px">순서 <select id="path" style="width:100%"><option value="rec">추천 (시험 먼저)</option><option value="toc" ${S.path==='toc'?'selected':''}>목차 순서</option></select></label>`}${ps.map(p=>`<details data-pt="p${p.no}"><summary>${p.no}부 ${p.t}</summary>`+p.ch.map(c=>{const on=S.tab==='course'&&c===cur.c,f=c.s.every(s=>S.cdone[s.id]);return`<a href="#${w?'words-c'+c.no:'course-'+c.s[0].id}" ${on?'style="font-weight:700"':''}>${f?tile(p.no-1):`<i>${c.no}</i>`}<span>${c.t}</span></a>`+(on?c.s.map(s=>`<a href="#course-${s.id}" class="sub ${s===cur?'on':''}" ${s===cur?'aria-current="true"':''}><span>${s.id} ${s.t}${S.cdone[s.id]?' ✓':''}</span></a>`).join(''):'')}).join('')+'</details>').join('')}</nav></details>`,S.tab==='course'?cur.id:'');
  const o=$('side').querySelector('.on');if(open){$('side').scrollTop=y;if(o){const q=o.offsetTop-$('side').offsetTop;if(q<y||q>y+$('side').clientHeight-60)$('side').scrollTop=Math.max(0,q-160)}}}
 const row=(x,o={})=>`<div class="row">${say(x[0])}${slow(x[0])}<div class="k"><b lang="es">${esc(x[0])}</b><small>${esc(x[1]||'')}</small></div><div class="ko"><span>${esc(x[2])}</span></div>${o.star?`<button class="st1" data-star="${esc(x[0])}" aria-pressed="${S.star.includes(x[0])}" aria-label="별표: ${esc(x[0])}">${S.star.includes(x[0])?'★':'☆'}</button>`:''}${o.del!==undefined?`<button data-del="${o.del}" aria-label="삭제: ${esc(x[0])}">삭제</button>`:''}</div>`;
 const hideBtns=()=>`<button data-hide="hk" aria-pressed="${hide==='hk'}">뜻 가리기</button><button data-hide="he" aria-pressed="${hide==='he'}">스페인어 가리기</button>`;
 
 const nrm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').replace(/[¿?¡!.,…:«»]/g,'').replace(/\s+/g,' ').trim();
 const VIEW={
+today(){const t=cnext();return LAN_START({sub:'하루에 한 과. 배우고, 연습하고, 학습지까지 풀어요.',items:[{n:t.id,t:t.t,s:t.c.no+'장 '+t.c.t,h:'#course-'+t.id,d:S.cdone[t.id]}],parts:K.PATH[S.path].map(n=>K.parts[n-1]).map(p=>{const L=p.ch.flatMap(c=>c.s),d=L.filter(s=>S.cdone[s.id]);return{t:`${p.no}부 ${p.t}`,d:d.length,n:L.length,h:'#course-'+(L.find(s=>!S.cdone[s.id])||L[0]).id}}),tip:'<b>스페인어가 처음이라면</b><p>먼저 <a href="#abc">알파벳</a>을 보세요. 급하게 여행을 간다면 <a href="#study-d1">여행 28일</a>부터 하세요.</p>'})},
 course(){const s=K.get(S.cid),P=K.path(S.path),i=P.indexOf(s),st=[['l','배우기'],['p','연습하기'],['s','학습지 보기']];
  let h=`<div class="hd"><div><p>${s.c.p.no}부 ${s.c.p.t} · 수준 ${s.c.p.l}</p><h2>${s.id} ${s.t}</h2><p>${s.c.no}장 ${s.c.t}</p></div><div class="acts"><button data-cpdf="${s.id}">이 과 PDF 저장</button><a class="btn" href="pdf/ch-${pad(s.c.no)}.pdf" download="스페인어 ${s.c.no}장.pdf">${s.c.no}장 PDF 저장</a></div></div><div class="tabs" style="margin-bottom:16px">${st.map(x=>`<button data-cstep="${x[0]}" aria-pressed="${S.cstep===x[0]}">${x[1]}</button>`).join('')}</div>`;
  if(S.cstep==='l'){h+=`<p class="pt">${s.p}</p>`+(s.T.length?`<div class="scroll"><table class="gt">${s.T.map((r,i)=>`<tr>${r.map(c=>i?`<td>${c}</td>`:`<th>${c}</th>`).join('')}</tr>`).join('')}</table></div>`:'')+
@@ -125,7 +126,7 @@ function mark(r){const c=Q.L[Q.i];c.res=r;if(r)Q.ok++;else Q.miss.push(c.w);if(c
 /* 주소: #study-d5, #book-ans, #words-d3 */
 function go(h){if(location.hash==='#'+h)route();else location.hash=h}
 const up=()=>{const t=$('tabs');if(t.getBoundingClientRect().top<=0||scrollY>t.offsetTop){const h=document.querySelector('.top');scrollTo(0,h.offsetTop+h.offsetHeight)}};
-function route(first){const[t,...r]=location.hash.slice(1).split('-'),id=r.join('-'),n=/^d([1-9]|1\d|2[0-8])$/.test(id)?+id.slice(1):0;S.tab=VIEW[t]?t:'course';if(S.tab==='course'&&K.get(id)&&id!==S.cid){S.cid=id;S.cstep='l'}if(S.tab==='words'&&/^c\d+$/.test(id)&&K.chaps[id.slice(1)-1]){S.wsrc='c';S.wp=K.chaps[id.slice(1)-1].p.no}else if(S.tab==='words'&&/^d\d+$/.test(id))S.wsrc='28';
+function route(first){const[t,...r]=location.hash.slice(1).split('-'),id=r.join('-'),n=/^d([1-9]|1\d|2[0-8])$/.test(id)?+id.slice(1):0;S.tab=VIEW[t]?t:'today';if(S.tab==='course'&&K.get(id)&&id!==S.cid){S.cid=id;S.cstep='l'}if(S.tab==='words'&&/^c\d+$/.test(id)&&K.chaps[id.slice(1)-1]){S.wsrc='c';S.wp=K.chaps[id.slice(1)-1].p.no}else if(S.tab==='words'&&/^d\d+$/.test(id))S.wsrc='28';
  if(S.tab==='study'){if(n&&n!==S.day){S.day=n;S.step='w';Q=null}else if(n)S.step='w'}
  if(S.tab==='book'){if(BOOK.sections.some(s=>s.id===id)){S.sec=id;if(n)S.day=n}else S.sec='d'+S.day}
  if(S.tab==='words'&&id)wf='all';render();

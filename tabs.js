@@ -43,4 +43,19 @@
   const cur = nav.querySelector('[aria-current]'), show = () => { if (cur && cur.offsetLeft + cur.offsetWidth > nav.clientWidth) nav.scrollLeft = cur.offsetLeft - 60 };
   show(); addEventListener('load', show);
   window.LAN_LANGS = LANGS;
+  // 모든 과목의 ‘오늘 공부’ 화면. items: [{n 번호, t 제목, s 작은 글, h 주소, d 끝냄}], parts: [{t, d 끝낸 수, n 전체 수, h 주소}]
+  window.LAN_START = o => `<section class="lxs"><div class="lxs-h"><h2>오늘 공부</h2><p>${o.sub}</p></div>
+<div class="lxs-l">${o.items.map(x => `<a href="${x.h}"><i class="${x.d ? 'done' : ''}">${x.n}</i><b>${x.t}</b>${x.s ? `<small>${x.s}</small>` : ''}</a>`).join('')}</div>
+<p class="lxs-a"><a class="btn go" href="${o.items[0].h}">${o.parts.some(p => p.d) ? '이어서 하기' : '시작하기'}</a>${o.per || ''}</p>${o.more || ''}
+<h3>진도</h3><div class="lxs-p">${o.parts.map(p => `<div>${p.h ? `<a href="${p.h}">${p.t}</a>` : `<span>${p.t}</span>`}<em>${p.d} / ${p.n}</em><u><i style="width:${p.d / p.n * 100}%"></i></u></div>`).join('')}</div>
+${o.tip ? `<div class="lxs-t">${o.tip}</div>` : ''}</section>`;
+  // 옆 목차. 파트(data-pt)는 모두 닫힌 채 시작하고, 열고 닫은 상태를 기억합니다. 새 단원(at)으로 가면 그 단원의 파트만 엽니다.
+  window.LAN_SIDE = (el, html, at = '') => {
+    const was = {}, y = el.scrollTop, all = () => el.querySelectorAll('[data-pt]');
+    all().forEach(d => was[d.dataset.pt] = d.open);
+    el.innerHTML = html;
+    all().forEach(d => d.open = !!was[d.dataset.pt]);
+    if (at && at !== el.lanAt) for (let d = el.querySelector('[data-pt] [aria-current]'); d && d !== el; d = d.parentElement) if (d.dataset.pt) d.open = true;
+    el.lanAt = at; el.scrollTop = y;
+  };
 })();

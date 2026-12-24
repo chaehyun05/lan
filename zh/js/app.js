@@ -25,17 +25,17 @@ const tip=t=>t.replace(/[\u4e00-\u9fff]+/g,m=>`<span class="z" lang="zh-CN">${m}
 let cur='c1',step=0;const ok=k=>isC(k)||/^(d([1-9]|1\d|20)|w[1-4])$/.test(k);
 const today=()=>RO.find(k=>S.done[k]==null)||'c79';
 const nm=k=>isC(k)?`${tag(CI[k])} ${CI[k].t}`:k[0]==='w'?`여행 ${k[1]}주 확인 시험`:`여행 ${k.slice(1)}일 ${L[k.slice(1)-1].t}`,fl=k=>isC(k)?`pdf/ch/${k}.pdf`:k[0]==='w'?`pdf/test-${k[1]}.pdf`:`pdf/day-${k.slice(1).padStart(2,'0')}.pdf`,fnm=k=>`중국어 ${nm(k)}.pdf`.replace(/[\\/:*?"<>|]/g,' '),wd=i=>[1,2,3,4,5].map(j=>'d'+(i*5+j)).concat('w'+(i+1));
-const VS=[['abc','병음표'],['sheet','강의'],['book','문제집'],['words','단어장'],['cards','표현 찾기'],['review','복습'],['hsk','HSK 모의고사']];
+const VS=[['today','오늘 공부'],['sheet','강의'],['book','문제집'],['words','단어장'],['cards','표현 찾기'],['abc','병음표'],['review','복습'],['hsk','HSK 모의고사']];
 const top_=()=>{const t=today(),n=C.filter(c=>S.done[c.id]!=null).length,a=$('dl');a.href=fl(t);a.download=fnm(t);
- $('st').textContent=`오늘 할 분량은 ${nm(t)}. ${n?`${C.length}장 중 ${n}장을 끝냈어요.`:'처음이라면 병음표도 함께 보세요.'}`;
+ $('st').textContent=n===C.length?`${n}장을 모두 마쳤어요!`:`오늘 할 분량은 ${nm(t)}. ${C.length}장 중 ${n}장을 끝냈어요.`;
  const w=Object.keys(S.weak).length;$('tabs').innerHTML=VS.map(v=>`<a href="#${v[0]==='sheet'?cur:v[0]}" ${v[0]===view||(v[0]==='abc'&&view==='sounds')||(v[0]==='hsk'&&view==='mock')?'aria-current="page"':''}>${v[1]}${v[0]==='review'&&w?' '+w:''}</a>`).join('');
  const lk=(h,t,on,ic='')=>`<a href="#${h}" ${on?'aria-current="true"':''}>${ic}<span>${t}</span></a>`,pre={book:'book-',words:'words-'}[view]||'',at=view==='sheet'?cur:sec;
- const sd=$('side'),y=sd.scrollTop,o=sd.querySelector('details'),op=o?o.open:innerWidth>860,was={};sd.querySelectorAll('[data-pt]').forEach(d=>was[d.dataset.pt]=d.open);const now=isC(at)?CI[at].pt:/^[dw]\d/.test(at)?'t':0,def=now||CI[t].pt;
- const ic=(k,x)=>`<i class="${S.done[k]!=null?'done':''}" ${S.done[k]!=null?`title="${S.done[k]===true?'완료':S.done[k]+'점'}"`:''}>${x}</i>`,grp=(id,t,h)=>`<details data-pt="${id}" ${(id===now&&top_.at!==at)||(was[id]??id===def)?'open':''}><summary>${t}</summary>${h}</details>`;
- sd.innerHTML=`<details ${op?'open':''}><summary>목차에서 고르기</summary><nav aria-label="목차"><h3>시작</h3>${lk('abc','병음표',view==='abc')+lk('sounds','성조와 발음',view==='sounds')}<h3>전 과정</h3>${P.map((p,i)=>grp(i+1,`PART ${i+1} ${p.t}`,C.filter(c=>c.pt===i+1).map(c=>lk(pre+c.id,c.t,c.id===at,ic(c.id,c.n||'+'))).join(''))).join('')}${grp('t','여행 속성 20일',WK.map((w,i)=>`<h3>${i+1}주 ${w}</h3>`+wd(i).filter(k=>view!=='words'||k[0]==='d').map(k=>lk(pre+k,k[0]==='w'?'확인 시험':L[k.slice(1)-1].t,k===at,ic(k,k[0]==='w'?'✓':k.slice(1)))).join('')).join(''))}<h3>모아 보기</h3>${lk('words','단어장',view==='words'&&!sec)+lk('words-mine','내가 추가한 단어',sec==='mine')+lk('cards','표현 찾기',view==='cards')+lk('mock','실전 모의고사',view==='mock')}</nav></details>`;top_.at=at;sd.scrollTop=y;
+ const sd=$('side'),o=sd.querySelector('details'),op=o?o.open:innerWidth>860;
+ const ic=(k,x)=>`<i class="${S.done[k]!=null?'done':''}" ${S.done[k]!=null?`title="${S.done[k]===true?'완료':S.done[k]+'점'}"`:''}>${x}</i>`,grp=(id,t,h)=>`<details data-pt="${id}"><summary>${t}</summary>${h}</details>`;
+ LAN_SIDE(sd,`<details ${op?'open':''}><summary>목차에서 고르기</summary><nav aria-label="목차"><h3>시작</h3>${lk('abc','병음표',view==='abc')+lk('sounds','성조와 발음',view==='sounds')}<h3>전 과정</h3>${P.map((p,i)=>grp(i+1,`PART ${i+1} ${p.t}`,C.filter(c=>c.pt===i+1).map(c=>lk(pre+c.id,c.t,c.id===at,ic(c.id,c.n||'+'))).join(''))).join('')}${grp('t','여행 속성 20일',WK.map((w,i)=>`<h3>${i+1}주 ${w}</h3>`+wd(i).filter(k=>view!=='words'||k[0]==='d').map(k=>lk(pre+k,k[0]==='w'?'확인 시험':L[k.slice(1)-1].t,k===at,ic(k,k[0]==='w'?'✓':k.slice(1)))).join('')).join(''))}<h3>모아 보기</h3>${lk('words','단어장',view==='words'&&!sec)+lk('words-mine','내가 추가한 단어',sec==='mine')+lk('cards','표현 찾기',view==='cards')+lk('mock','실전 모의고사',view==='mock')}</nav></details>`,at);
  document.body.classList.toggle('nohg',!S.hg)};
 let sec='',app_=0;
-let view='sheet';
+let view='today';
 const head=(t,p,k)=>`<div class="sh"><div><h2>${t}</h2><p>${p}</p></div>${k&&S.done[k]!=null?`<div class="score" aria-label="최고 점수">${S.done[k]===true?'완료':S.done[k]+'점'}</div>`:''}</div>`;
 const pdfl=k=>`<p class="pdfl"><a href="${fl(k)}" download="${E(fnm(k))}">이 장 PDF 저장</a><a href="#book-${k}">문제집 쪽 보기</a></p>`;
 const hgbox=()=>`<label for="hg"><input type="checkbox" id="hg" ${S.hg?'checked':''}>한글 발음 보기</label>`;
@@ -135,8 +135,9 @@ const make_=async()=>{let a=+$('m1').value,b=+$('m2').value;if(a>b)[a,b]=[b,a];c
   tail.forEach(g=>out.addPage(g));const u=URL.createObjectURL(new Blob([await out.save()],{type:'application/pdf'})),l=document.createElement('a');l.href=u;l.download=a===b?fnm(ks[0]):`중국어 ${tag(CI[ks[0]])}부터 ${tag(CI[ks.at(-1)])}까지.pdf`;document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),6e4);ms.textContent=`${out.getPageCount()}쪽짜리 PDF를 저장했어요.`+(an?' 정답은 맨 뒤에 모아 두었어요.':'')}
  catch(e){ms.textContent='PDF를 만들지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'}mb.disabled=false};
 const jump=id=>requestAnimationFrame(()=>$(id)?.scrollIntoView({block:'start'}));
-const V={sheet,sounds,review,cards,hsk,mock,abc,words,book};let first=true;
-const route=()=>{let h=location.hash.slice(1);syn?.cancel();const m=h.match(/^(book|words)-(\w+)$/),pv=view;sec='';
+const start=()=>{const t=today(),d=k=>S.done[k]!=null;cur=S.last||t;app.innerHTML=LAN_START({sub:'하루에 한 장. 개념과 단어를 보고 문제까지 풀어요.',items:[{n:CI[t]?.n||'+',t:CI[t]?.t||nm(t),h:'#'+t,d:d(t)}],parts:P.map((p,i)=>{const L=C.filter(c=>c.pt===i+1);return{t:`PART ${i+1} ${p.t}`,d:L.filter(c=>d(c.id)).length,n:L.length,h:'#'+(L.find(c=>!d(c.id))||L[0]).id}}),tip:'<b>중국어가 처음이라면</b><p>먼저 <a href="#abc">병음표</a>를 보세요. 급하게 여행을 간다면 목차의 <a href="#d1">여행 속성 20일</a>부터 하세요.</p>'})};
+const V={today:start,sheet,sounds,review,cards,hsk,mock,abc,words,book};let first=true;
+const route=()=>{let h=location.hash.slice(1)||'today';syn?.cancel();const m=h.match(/^(book|words)-(\w+)$/),pv=view;sec='';
  if(m){view=m[1];sec=m[2]}else if(V[h]&&h!=='sheet')view=h;else{const k=ok(h)?h:(first&&!Object.keys(S.done).length&&!S.last?'c1':S.last||today());{view='sheet';if(k!==cur)step=0;cur=k;if(S.last!==k){S.last=k;save()}}}
  if(view==='words'){wm=200;wq='';wf=sec==='mine'?'mine':isC(sec)?'p'+CI[sec].pt:sec?'tr':wf==='all'?'p'+CI[today()].pt:wf}clearInterval(mt_);V[view]();top_();first=false;if(innerWidth<=860){const d=$('side').querySelector('details');if(d)d.open=false}
  if(view==='book'&&sec)jump(PG[sec]?'pg'+PG[sec][0]:'pgs');else if(view==='words'&&sec)jump('s-'+sec);else toTop()};

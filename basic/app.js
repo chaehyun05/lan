@@ -9,16 +9,16 @@ $('#subs').innerHTML='<a href="../index.html">전체 과목</a>'+BOOKS.map(b=>`<
 $('#subs [aria-current]').scrollIntoView({block:'nearest',inline:'center'});
 $('#note').textContent=BOOK.note;$('#note').hidden=!BOOK.note;
 $('#pdfAll').href='pdf/all.pdf';$('#pdfAll').download=BOOK.name+' 전체 학습지.pdf';
-const TABS=[['day','오늘 공부'],['book','학습지 보기'],['card','핵심 카드'],['wrong','틀린 문제'],['find','찾기']];
-let tab='day',n=today(),step='learn',quiz=null,card=null,hide=false,q='';
+const TABS=[['today','오늘 공부'],['day','강의'],['book','문제집'],['card','핵심 카드'],['wrong','틀린 문제'],['find','찾기']];
+let tab='today',n=today(),step='learn',quiz=null,card=null,hide=false,q='';
 const name=d=>d.k=='learn'?`${d.u[0]}~${d.u[d.u.length-1]}단원`:d.t;
 function chrome(){
   const c=Object.keys(S.done).length,t=today();
-  $('#prog').textContent=c>=D.length?`${D.length}일을 모두 마쳤어요!`:`오늘 할 분량은 ${t}일차 · ${D.length}일 가운데 ${c}일 마쳤어요`;
+  $('#prog').textContent=c>=D.length?`${D.length}일을 모두 마쳤어요!`:`오늘 할 분량은 ${t}일차 ${D[t-1].t}. ${D.length}일 중 ${c}일을 끝냈어요.`;
   $('#pdfToday').href=pdf(t);$('#pdfToday').download=`${BOOK.name} ${t}일차.pdf`;
   $('#tabs').innerHTML=TABS.map(([k,l])=>`<a href="#${k=='day'||k=='book'?k+'-'+n:k}"${k==tab?' aria-current="page"':''}>${l}${k=='wrong'&&Object.keys(S.wrong).length?` <b>${Object.keys(S.wrong).length}</b>`:''}</a>`).join('');
   const to=tab=='book'?'book':'day';
-  $('#side').innerHTML=`<details${matchMedia('(min-width:861px)').matches?' open':''}><summary>차례</summary>${BOOK.parts.map((p,i)=>{const L=D.filter(d=>d.p==i),on=L.some(d=>d.d==n),f=L.filter(d=>S.done[d.d]).length;return`<details class="part"${on?' open':''}><summary>${i+1}. ${esc(p.t)}<small>${f}/${L.length}</small></summary>${L.map(d=>`<a href="#${to}-${d.d}"${d.d==n&&(tab=='day'||tab=='book')?' aria-current="page"':''}><i>${S.done[d.d]?'✓':d.d}</i><span>${esc(d.k=='learn'&&d.u.length>1?d.t+' 외':d.t)}</span></a>`).join('')}</details>`}).join('')}</details>`;
+  LAN_SIDE($('#side'),`<details${matchMedia('(min-width:861px)').matches?' open':''}><summary>목차에서 고르기</summary>${BOOK.parts.map((p,i)=>{const L=D.filter(d=>d.p==i),f=L.filter(d=>S.done[d.d]).length;return`<details class="part" data-pt="${i}"><summary>${i+1}. ${esc(p.t)}<small>${f}/${L.length}</small></summary>${L.map(d=>`<a href="#${to}-${d.d}"${d.d==n&&(tab=='day'||tab=='book')?' aria-current="page"':''}><i>${S.done[d.d]?'✓':d.d}</i><span>${esc(d.k=='learn'&&d.u.length>1?d.t+' 외':d.t)}</span></a>`).join('')}</details>`}).join('')}</details>`,tab=='day'||tab=='book'?n:'');
 }
 const item=(d,x)=>({...x,d:d.d});
 function choices(x){
@@ -42,6 +42,7 @@ function quizHTML(){
 }
 function mark(ok){const x=quiz.L[quiz.i],k=x.d+'.'+x.id;if(ok){quiz.ok++;if(tab=='wrong')delete S.wrong[k]}else S.wrong[k]=1;save()}
 function advance(){quiz.i++;next0();if(!quiz.L[quiz.i]&&quiz.day){S.done[quiz.day]=1;save()}draw()}
+function todayHTML(){const t=D[today()-1];return LAN_START({sub:'하루에 한 장. 읽고 바로 풀어 봐요.',items:[{n:t.d,t:esc(t.k=='learn'&&t.u.length>1?t.t+' 외':t.t),s:esc(name(t)),h:'#day-'+t.d,d:S.done[t.d]}],parts:BOOK.parts.map((p,i)=>{const L=D.filter(d=>d.p==i);return{t:`${i+1}. ${esc(p.t)}`,d:L.filter(d=>S.done[d.d]).length,n:L.length,h:'#day-'+(L.find(d=>!S.done[d.d])||L[0]).d}})})}
 function dayHTML(){
   const d=D[n-1],us=BOOK.parts[d.p].u.filter(u=>d.u.includes(u.n));
   let h=`<div class="title"><div><p>${d.p+1}파트 ${esc(BOOK.parts[d.p].t)}</p><h2>${d.d}일차 <span>${esc(name(d))}</span></h2></div><a class="btn" href="${pdf(n)}" download="${BOOK.name} ${n}일차.pdf">${n}일차 PDF 저장</a></div>`;
@@ -71,12 +72,12 @@ function found(){
 function fit(){document.querySelectorAll('.shp').forEach(e=>{e.firstElementChild.style.zoom=Math.min(1,e.clientWidth/794)})}
 function draw(){
   chrome();
-  $('#view').innerHTML=tab=='day'?dayHTML():tab=='card'?cardHTML():tab=='wrong'?wrongHTML():tab=='find'?`<div class="title"><h2>찾기</h2></div><input id="q" type="search" placeholder="예: 연차, 환율, 악수" aria-label="찾을 낱말" value="${esc(q).replace(/"/g,'&quot;')}"><div id="res">${found()}</div>`:
+  $('#view').innerHTML=tab=='today'?todayHTML():tab=='day'?dayHTML():tab=='card'?cardHTML():tab=='wrong'?wrongHTML():tab=='find'?`<div class="title"><h2>찾기</h2></div><input id="q" type="search" placeholder="예: 연차, 환율, 악수" aria-label="찾을 낱말" value="${esc(q).replace(/"/g,'&quot;')}"><div id="res">${found()}</div>`:
   `<div class="title"><h2>${n}일차 학습지</h2><a class="btn" href="${pdf(n)}" download="${BOOK.name} ${n}일차.pdf">${n}일차 PDF 저장</a></div>${sheet(BOOK,D[n-1]).map(h=>`<div class="shp">${h}</div>`).join('')}<p class="ops"><button data-go="${n-1}" ${n>1?'':'disabled'}>이전 날</button><button data-go="${n+1}" ${n<D.length?'':'disabled'}>다음 날</button></p>`;
   if(tab=='book')fit();
 }
 function route(){
-  const[a,b]=location.hash.slice(1).split('-');tab=TABS.some(t=>t[0]==a)?a:'day';
+  const[a,b]=location.hash.slice(1).split('-');tab=TABS.some(t=>t[0]==a)?a:'today';
   if(+b>=1&&+b<=D.length)n=+b;quiz=null;step='learn';hide=false;if(tab=='card')card=null;
   draw();const y=$('#tabs').offsetTop;if(scrollY>y)scrollTo(0,$('.body').offsetTop-60);
   const c=$('#side a[aria-current]'),s=$('#side');if(c&&innerWidth>860)s.scrollTop=c.offsetTop-s.clientHeight/2;

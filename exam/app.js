@@ -6,27 +6,35 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),plain=s=>s.replace(/<.+?>/g,''),mix=a=>{a=[...a];for(let i=a.length-1;i;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const today=()=>{const r=U.filter(u=>!S.done[u.n]);return r.length?r.slice(0,S.n):U.slice(-S.n)};
 const TABS=[['today','오늘 공부'],['u','강의'],['book','문제집'],['mock','모의시험'],['wrong','틀린 문제'],...(E.sum?[['sum',E.sumT||'공식과 숫자']]:[]),['find','찾기']];
-let tab='today',n=1,step='c',Q=null,hide=false,term='',mi=null,tick=0;
+let tab='today',n=today()[0].n,step='c',Q=null,hide=false,term='',mi=null,tick=0;
 const pdf=u=>`../${E.id}/pdf/${pad(u.n)}.pdf`;
 function chrome(){
  const t=today(),c=U.filter(u=>S.done[u.n]).length,w=Object.keys(S.wrong).length;
- $('#st').textContent=c===U.length?`${U.length}단원을 모두 마쳤어요!`:`오늘 할 분량은 ${t[0].n}${t.length>1?'~'+t[t.length-1].n:''}단원. ${c?`${U.length}단원 중 ${c}단원을 끝냈어요.`:`모두 ${U.length}단원이에요.`}`;
+ $('#st').textContent=c===U.length?`${U.length}단원을 모두 마쳤어요!`:`오늘 할 분량은 ${t[0].n}${t.length>1?'~'+t[t.length-1].n:''}단원. ${U.length}단원 중 ${c}단원을 끝냈어요.`;
  $('#tabs').innerHTML=TABS.map(([k,l])=>`<a href="#${k==='u'||k==='book'?k+'-'+n:k}"${k===tab?' aria-current="page"':''}>${l}${k==='wrong'&&w?' '+w:''}</a>`).join('');
- const a=tab==='book'?'book':'u',on=tab==='u'||tab==='book',sd=$('#side'),o=sd.firstElementChild,open=o?o.open:innerWidth>860,y=sd.scrollTop;
- sd.innerHTML=`<details ${open?'open':''}><summary>목차에서 고르기</summary><nav aria-label="목차">${E.parts.map(p=>`<details${p.u.some(u=>u.n===(on?n:t[0].n))?' open':''}><summary>${p.t} <small>${p.u.filter(u=>S.done[u.n]).length}/${p.u.length}</small></summary>${p.u.map(u=>`<a href="#${a}-${u.n}"${on&&u.n===n?' aria-current="true"':''}><i class="${S.done[u.n]?'done':''}">${u.n}</i><span>${u.t}</span></a>`).join('')}</details>`).join('')}${E.mocks.length?`<h3>모아 보기</h3>${E.mocks.map((m,i)=>`<a href="#mock-${i+1}"${tab==='mock'&&mi===i?' aria-current="true"':''}><span>${m.t}</span></a>`).join('')}`:''}</nav></details>`;sd.scrollTop=y;
+ const a=tab==='book'?'book':'u',on=tab==='u'||tab==='book',sd=$('#side'),o=sd.firstElementChild,open=o?o.open:innerWidth>860;
+ LAN_SIDE(sd,`<details ${open?'open':''}><summary>목차에서 고르기</summary><nav aria-label="목차">${E.parts.map((p,i)=>`<details data-pt="${i}"><summary>${p.t} <small>${p.u.filter(u=>S.done[u.n]).length}/${p.u.length}</small></summary>${p.u.map(u=>`<a href="#${a}-${u.n}"${on&&u.n===n?' aria-current="true"':''}><i class="${S.done[u.n]?'done':''}">${u.n}</i><span>${u.t}</span></a>`).join('')}</details>`).join('')}${E.mocks.length?`<h3>모아 보기</h3>${E.mocks.map((m,i)=>`<a href="#mock-${i+1}"${tab==='mock'&&mi===i?' aria-current="true"':''}><span>${m.t}</span></a>`).join('')}`:''}</nav></details>`,on?n:'');
 }
 const head=(t,p,x='')=>`<div class="sh2"><div><h2>${t}</h2>${p?`<p>${p}</p>`:''}</div>${x}</div>`;
 const qkey=(u,t,i)=>u.n+'.'+t+i;
 const qsOf=u=>[...u.b.map((b,i)=>({k:'b',q:b,a:EX.answers(b).map(plain).join(', '),id:qkey(u,'b',i),u})),...u.ox.map((x,i)=>({k:'x',q:x[0],a:x[1],x:x[2],id:qkey(u,'x',i),u})),...(u.sa||[]).map((x,i)=>({k:'w',q:x[0],a:x[1],id:qkey(u,'w',i),u})),...u.q.map((q,i)=>({k:'q',q:q.q,o:q.o,a:q.a,x:q.x,id:qkey(u,'q',i),u}))];
 const files=()=>(E.files||[]).map(f=>`<a class="btn" href="files/${f[1]}" download="${f[2]}">${f[0]}</a>`).join('');
 const links=()=>E.links?`<p class="fl">${E.links.map(l=>`<a class="btn" href="${l[1]}">${l[0]}</a>`).join('')}</p>`:'';
+// 개념 화면은 어느 단원이든 같은 순서: 핵심 개념 → 표로 정리 → 코드로 보기 → 외우기
+const lesson=u=>{const t=document.createElement('template');t.innerHTML=u.c;const G={ul:'',table:'',pre:''};let last='ul';
+ for(const e of t.content.children){const k=e.tagName==='TABLE'?'table':e.tagName==='PRE'?'pre':'ul';
+  if(k==='ul'&&e.tagName==='UL'&&last!=='ul'){const back=[],rest=[];for(const li of e.children)(/^위 /.test(li.textContent)?back:rest).push(li.outerHTML);if(back.length)G[last]+=`<ul>${back.join('')}</ul>`;if(rest.length)G.ul+=`<ul>${rest.join('')}</ul>`}else G[k]+=e.outerHTML;last=k}
+ const m=u.m.length||u.f?u.m:u.b.length?[u.b[0].replace(/\[\[(.+?)\]\]/g,'<b>$1</b>')]:(u.sa||[]).length?[`${u.sa[0][0]} <b>${u.sa[0][1]}</b>`]:[];
+ return[['핵심 개념',G.ul.replace(/<\/ul><ul>/g,'')],['표로 정리',G.table],['코드로 보기',G.pre],['외우기',m.map(x=>`<p>${x}</p>`).join('')]].filter(x=>x[1]).map(([h,x])=>`<section class="learn${hide?' hd':''}${h==='외우기'?' me':''}"><h3>${h}</h3>${x}</section>`).join('')};
 const V={
-today(){const t=today();app.innerHTML=head('오늘 공부',E.about)+`<div class="td">${t.map(u=>`<a href="#u-${u.n}"><i class="${S.done[u.n]?'done':''}">${u.n}</i><b>${u.t}</b>${u.s?`<small>중요도 ${'★'.repeat(u.s)}</small>`:''}</a>`).join('')}</div>
-<p class="ac2"><a class="btn go" href="#u-${t[0].n}">시작하기</a> <label>하루에 <select id="per">${[1,2,3,4,5,6,8].map(i=>`<option${i===S.n?' selected':''}>${i}</option>`).join('')}</select> 단원씩</label></p>
-${links()}<h3>과목별 진도</h3>${E.parts.map(p=>{const d=p.u.filter(u=>S.done[u.n]).length;return`<div class="rb"><span>${p.t}</span><em>${d} / ${p.u.length}</em><u><i style="width:${d/p.u.length*100}%"></i></u></div>`}).join('')}${E.files?`<h3>실기 실습 파일</h3><p class="fl">${files()}</p>`:''}<div class="tip"><b>시험 안내</b>${E.guide}<p>하루 ${S.n}단원이면 ${Math.ceil(U.filter(u=>!S.done[u.n]).length/S.n)}일 뒤에 한 바퀴를 끝내요. 이 학습지는 자주 나오는 내용을 추린 것이라, 마무리로 최근 기출을 꼭 풀어 보세요.</p></div>`},
+today(){const t=today(),left=U.filter(u=>!S.done[u.n]).length;app.innerHTML=LAN_START({sub:E.about,items:t.map(u=>({n:u.n,t:u.t,s:u.s?'중요도 '+'★'.repeat(u.s):'',h:'#u-'+u.n,d:S.done[u.n]})),
+ per:`<label>하루에 <select id="per">${[1,2,3,4,5,6,8].map(i=>`<option${i===S.n?' selected':''}>${i}</option>`).join('')}</select> 단원씩</label>`,
+ parts:E.parts.map(p=>({t:p.t,d:p.u.filter(u=>S.done[u.n]).length,n:p.u.length,h:'#u-'+(p.u.find(u=>!S.done[u.n])||p.u[0]).n})),
+ more:links()+(E.files?`<h3>실기 실습 파일</h3><p class="fl">${files()}</p>`:''),
+ tip:`<b>시험 안내</b>${E.guide}<p>하루 ${S.n}단원이면 ${Math.ceil(left/S.n)}일 뒤에 한 바퀴를 끝내요. 마무리로 최근 기출을 꼭 풀어 보세요.</p>`})},
 u(){const u=U[n-1],p=E.parts.find(p=>p.u.includes(u));
  app.innerHTML=head(`${u.n}. ${u.t}`,`${p.t}${u.s?' · 중요도 '+'★'.repeat(u.s):''}${u.w?' · 2027 추가 단원':''}`)+`<p class="pdfl"><a href="${pdf(u)}" download="${esc(E.name)} ${u.n}단원.pdf">이 단원 PDF 저장</a><a href="#book-${n}">문제집 쪽 보기</a></p><div class="steps"><button data-step="c" aria-pressed="${step==='c'}">개념</button><button data-step="q" aria-pressed="${step==='q'}">문제</button>${step==='c'?`<button data-hide aria-pressed="${hide}">핵심어 가리기</button>`:''}</div>${u.f?`<p class="fp">실습 파일을 받아 직접 해 보면서 공부해요.</p><p class="fl">${files()}</p>`:''}<div id="b"></div>`;
- if(step==='c')$('#b').innerHTML=`<div class="learn${hide?' hd':''}">${u.c}</div>${u.m.map(m=>`<div class="tip"><b>외우기</b>${m}</div>`).join('')}<p class="ac2"><button class="go" data-step="q">문제로 가기</button></p>`;
+ if(step==='c')$('#b').innerHTML=lesson(u)+`<p class="ac2">${n>1?`<a class="btn" href="#u-${n-1}">이전 단원</a>`:''}<button class="go" data-step="q">문제로 가기</button>${n<U.length?`<a class="btn" href="#u-${n+1}">다음 단원</a>`:''}</p>`;
  else{if(!Q||Q.of!==n)Q={of:n,L:qsOf(u),i:0,ok:0};quiz()}},
 book(){const u=U[n-1];app.innerHTML=head(`${u.n}. ${u.t}`,'종이 학습지로 보기',`<a class="btn go" href="${pdf(u)}" download="${esc(E.name)} ${u.n}단원.pdf">이 단원 PDF 저장</a>`)+`<div class="pgs"><div class="z">${EX.unit(E,u)}</div></div><div class="ans"><h3>정답</h3>${EX.card(E,u)}</div><p class="ac2">${n>1?`<a class="btn" href="#book-${n-1}">이전 단원</a>`:''} ${n<U.length?`<a class="btn" href="#book-${n+1}">다음 단원</a>`:''}</p>`;fit()},
 mock(){if(mi===null){app.innerHTML=head('모의시험','시간을 재고 풀면 과락인지까지 바로 알려 줘요.')+`<div class="td">${E.mocks.map((m,i)=>`<a href="#mock-${i+1}"><b>${m.t}</b><small>${m.q.length}문항 · ${m.min}분${S.mk[i]?.end?` · 지난번 ${score(m,S.mk[i])}개 맞음`:''}</small></a>`).join('')}</div>`;return}

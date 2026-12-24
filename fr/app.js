@@ -41,7 +41,7 @@ const one = (t, s) => { playId++; return speak(t, s) };
 /* 화면 상태와 주소: #letters #day-3 #book-d3-a #words-3 #find #dalf */
 const today = () => DAYS.find(d => !S.done[d.d])?.d || 20;
 const todo = () => { const r = MAIN.filter(s => !S.sec[s.id]); return r.length ? r.slice(0, 2) : MAIN.slice(-2) };
-const TABS = [['letters', '알파벳'], ['today', '오늘 공부'], ['course', '전체 과정'], ['day', '여행 20일'], ['book', '문제집'], ['words', '단어장'], ['find', '표현 찾기'], ['verbs', '동사표'], ['dalf', 'DALF C1']];
+const TABS = [['today', '오늘 공부'], ['course', '강의'], ['book', '문제집'], ['words', '단어장'], ['find', '표현 찾기'], ['letters', '알파벳'], ['day', '여행 20일'], ['verbs', '동사표'], ['dalf', 'DALF C1']];
 const U = { tab: 'today', day: today(), step: 0, book: 'c' + todo()[0].ch, words: 'all', hide: '', mode: 'list', course: todo()[0].id, verb: 0, more: 100 };
 let quiz = null, card = null;
 const D = () => DAYS[U.day - 1], C = s => STAGES[s].color;
@@ -56,23 +56,23 @@ const tabHash = k => k == 'day' ? 'day-' + U.day : k == 'book' ? 'book-' + U.boo
 function chapNav(kind) {
   const cur = U.tab == 'course' ? CH[+U.course.split('-')[0]].n : U.tab == 'book' && /^c\d/.test(U.book) ? +U.book.slice(1) : U.tab == 'words' && /^c\d/.test(U.words) ? +U.words.slice(1) : 0;
   const one = n => { const c = CH[n], d = c.sec.every(s => S.sec[s.id]) ? '✓ ' : ''; if (kind != 'course') return link(kind + '-c' + n, d ? '✓' : n, c.t);
-    return `<details ${n == cur ? 'open data-on' : ''}><summary>${d}${n}. ${c.t}</summary>${link('course-' + n, '·', '단어와 한눈에 보기')}${c.sec.map(s => link('course-' + s.id, S.sec[s.id] ? '✓' : s.id.split('-')[1], s.t)).join('')}</details>` };
-  const g = S.ord == 'path' ? PATH.map(([l, t, c], i) => `<h3>${i + 1}. ${t} <small>${l}</small></h3>${c.map(one).join('')}`) : COURSE.map(p => `<h3>${p.n}. ${p.t} <small>${p.lv}</small></h3>${p.ch.map(c => one(c.n)).join('')}`);
+    return `<details data-pt="c${n}"><summary>${d}${n}. ${c.t}</summary>${link('course-' + n, '·', '단어와 한눈에 보기')}${c.sec.map(s => link('course-' + s.id, S.sec[s.id] ? '✓' : s.id.split('-')[1], s.t)).join('')}</details>` };
+  const g = S.ord == 'path' ? PATH.map(([l, t, c], i) => `<details data-pt="p${i}"><summary>${i + 1}. ${t} <small>${l}</small></summary>${c.map(one).join('')}</details>`) : COURSE.map(p => `<details data-pt="t${p.n}"><summary>${p.n}. ${p.t} <small>${p.lv}</small></summary>${p.ch.map(c => one(c.n)).join('')}</details>`);
   return `<div class="tog"><button data-ord="path" aria-pressed="${S.ord == 'path'}">추천 순서</button><button data-ord="toc" aria-pressed="${S.ord != 'path'}">목차 순서</button></div>${g.join('')}`;
 }
 function frame() {
   const n = MAIN.filter(s => S.sec[s.id]).length, t = todo();
-  $('prog').textContent = `오늘 할 분량: ${t.map(s => s.id + ' ' + s.t).join(', ')} · ${MAIN.length}개 가운데 ${n}개 마쳤어요.`;
+  $('prog').textContent = n == MAIN.length ? `${MAIN.length}과를 모두 마쳤어요!` : `오늘 할 분량은 ${t.map(s => s.id + ' ' + s.t).join(', ')}. ${MAIN.length}과 중 ${n}과를 끝냈어요.`;
   $('tabs').innerHTML = TABS.map(([k, v]) => `<a href="#${tabHash(k)}" ${k == U.tab ? 'aria-current="page"' : ''}>${v}</a>`).join('');
   const on = $('tabs').querySelector('[aria-current]'); if (on) $('tabs').scrollLeft = on.offsetLeft - 60;
-  const T = ['day', 'book', 'words'].includes(U.tab) ? U.tab : 'course', side = $('side'), y = side.scrollTop;
+  const T = ['day', 'book', 'words'].includes(U.tab) ? U.tab : 'course', side = $('side');
   const days = k => STAGES.map((s, i) => `<h3>${s.k} ${s.name}</h3>${DAYS.filter(d => d.s == i && !(k == 'words' && d.test)).map(d => link(k == 'book' ? 'book-d' + d.d : k + '-' + d.d, S.done[d.d] ? '✓' : d.d, d.t)).join('')}`).join('');
-  const fold = (t, h, o) => `<details ${o ? 'open data-on' : ''}><summary>${t}</summary>${h}</details>`;
+  const fold = (t, h, o) => `<details data-pt="trip"><summary>${t}</summary>${h}</details>`;
   const trip = k => fold('여행 20일', days(k), k == 'book' ? /^(d\d|cover|guide|alpha|answer|pocket)/.test(U.book) : +U.words > 0);
   const inner = T == 'day' ? days('day') : T == 'words' ? link('words-all', '·', '전체 단어') + link('words-star', '★', '별표한 단어') + link('words-mine', '+', '내가 추가한 단어') + trip('words') + chapNav('words') :
-    T == 'book' ? link('book-alpha', 'Aa', '알파벳과 기호') + fold('여행 20일', link('book-cover', '·', '표지') + link('book-guide', '·', '공부 방법과 소리표') + days('book') + link('book-answer', '·', '정답') + link('book-pocket', '·', '여행 가방용 한 장'), /^(d\d|cover|guide|answer|pocket)/.test(U.book)) + chapNav('book') + link('book-verbs', '·', '동사표') : link('letters', 'Aa', '알파벳과 소리') + link('today', '●', '오늘 공부') + chapNav('course');
+    T == 'book' ? link('book-alpha', 'Aa', '알파벳과 기호') + fold('여행 20일', link('book-cover', '·', '표지') + link('book-guide', '·', '공부 방법과 소리표') + days('book') + link('book-answer', '·', '정답') + link('book-pocket', '·', '여행 가방용 한 장'), /^(d\d|cover|guide|answer|pocket)/.test(U.book)) + chapNav('book') + link('book-verbs', '·', '동사표') : link('letters', 'Aa', '알파벳과 소리') + chapNav('course');
   const was = side.querySelector('details')?.open, open = innerWidth > 820;
-  side.innerHTML = `<details id="toc" ${open ? 'open' : ''}><summary>목차</summary><nav aria-label="목차">${inner}</nav></details>`; side.scrollTop = y;
+  LAN_SIDE(side, `<details id="toc" ${open ? 'open' : ''}><summary>목차에서 고르기</summary><nav aria-label="목차">${inner}</nav></details>`, ['course', 'book', 'words', 'day'].includes(U.tab) ? here() : '');
   const k = side.querySelector('[aria-current]'); if (open && k) { const r = k.offsetTop - side.scrollTop; if (r < 40 || r > side.clientHeight - 60) side.scrollTop = k.offsetTop - side.clientHeight / 2 }
 }
 const row = (x, o = {}) => `<div class="row ${o.show ? 'w' : ''}"><div data-see><div class="fr" lang="fr">${esc(x.fr)}</div><div class="pr">${esc(x.pr || '')}</div><div class="ko">${esc(x.ko)}</div></div><div class="btns">${o.nosay ? '' : `<button data-say="${esc(x.fr)}" aria-label="${esc(x.q)} 듣기">듣기</button><button data-say="${esc(x.fr)}" data-slow="1" aria-label="${esc(x.q)} 천천히 듣기">천천히</button>`}${o.star ? `<button class="star" data-star="${x.id}" aria-pressed="${!!S.star[x.id]}" aria-label="${esc(x.fr)} 별표">★</button>` : ''}${o.del ? `<button data-del="${x.id}" aria-label="${esc(x.fr)} 지우기">지우기</button>` : ''}${o.show ? `<button data-show="${x.id}" aria-label="${esc(x.q)} 크게 보여 주기">크게</button>` : ''}</div></div>`;
@@ -84,10 +84,9 @@ letters() { return `<div class="title"><div><h2>알파벳 26자</h2><p>누르면
 <h3 style="font-size:24px;margin-top:34px">글자 묶음은 이렇게 읽어요</h3><p class="ko" style="margin:4px 0">r은 “ㅎ”으로 적었지만 목 안쪽을 살짝 긁는 소리예요.</p><div class="snd">${SOUNDS.map(([a, b, c]) => { const w = c.split(/의 | [가-힣]/)[0]; return `<div class="row"><div><div class="fr">${a}</div><div class="pr">${b}</div><div class="ko">${c}</div></div><button data-say="${esc(w)}" aria-label="${esc(w)} 듣기">듣기</button></div>` }).join('')}</div>
 <div class="foot"><a class="btn go" href="#today">오늘 공부 하러 가기</a></div>` },
 today() { const t = todo(), due = Object.keys(S.cards).filter(k => S.cards[k].due <= day0() && by(k)).length, n = MAIN.filter(s => S.sec[s.id]).length;
-  return `<div class="title"><div><h2>오늘 공부</h2><p>하루에 소단원 두 개와 복습 카드. 순서를 따라가면 문법과 회화를 번갈아 배워요.</p></div></div>
-<div class="today">${t.map(s => `<a class="les" href="#course-${s.id}"><b>${s.id}</b><span>${esc(s.t)}</span>${S.sec[s.id] ? '✓' : ''}</a>`).join('')}<a class="les" href="#words-all" data-due><b>카드</b><span>복습 카드 ${due}장</span></a><div class="foot"><a class="btn go" href="#course-${t[0].id}">${n ? '이어서 하기' : '시작하기'}</a><button data-pdf>오늘 분량 PDF 저장</button></div></div>
-${n ? '' : '<div class="tip"><b>프랑스어가 처음이라면</b> 먼저 <a style="color:var(--link)" href="#letters">알파벳</a>을 보고, 급하게 여행을 간다면 <a style="color:var(--link)" href="#day-1">여행 20일</a>부터 하세요.</div>'}
-<h3 class="sub">C1까지 가는 길</h3><div class="road">${PATH.map(([l, t, c], i) => { const a = c.flatMap(x => CH[x].sec), d = a.filter(s => S.sec[s.id]).length; return `<div style="--c:${l == 'C1' ? 'var(--ink)' : LV_COLOR[l]}"><a style="color:inherit" href="#course-${c[0]}">${i + 1}. ${t} (${l})</a><span>${d} / ${a.length}</span><i><u style="width:${d / a.length * 100}%"></u></i></div>` }).join('')}</div><p class="ko">마지막 “선택” 과정은 의전이나 비즈니스가 필요할 때만 하면 돼요. DALF C1에는 없어도 괜찮아요.</p>` },
+  return LAN_START({ sub: '하루에 두 과와 복습 카드. 순서를 따라가면 문법과 회화를 번갈아 배워요.', items: [...t.map(s => ({ n: s.id, t: esc(s.t), h: '#course-' + s.id, d: S.sec[s.id] })), { n: '카드', t: `복습 카드 ${due}장`, h: '#words-all' }],
+    parts: PATH.map(([l, t, c], i) => { const a = c.flatMap(x => CH[x].sec), d = a.filter(s => S.sec[s.id]); return { t: `${i + 1}. ${t} (${l})`, d: d.length, n: a.length, h: '#course-' + c[0] } }),
+    tip: `${n ? '' : '<b>프랑스어가 처음이라면</b><p>먼저 <a href="#letters">알파벳</a>을 보세요. 급하게 여행을 간다면 <a href="#day-1">여행 20일</a>부터 하세요.</p>'}<p>마지막 “선택” 과정은 의전이나 비즈니스가 필요할 때만 하면 돼요. DALF C1에는 없어도 괜찮아요.</p>` }) },
 course() { const [n, k] = U.course.split('-'), c = CH[n], lv = `<span class="lvl" style="background:${lvColor(c.lv)}">${c.lv}</span>`, pdf = `<a class="btn" href="pdf/course-${pad(n)}.pdf" download="프랑스어 ${n}장.pdf">${n}장 PDF 저장</a>`;
   if (!k) return `<p class="crumb">PART ${c.part} ${lv}</p><div class="title"><h2>${n}. ${c.t}</h2>${pdf}</div><h3 class="sub">소단원</h3>${c.sec.map(s => `<a class="btn" style="justify-content:flex-start;margin:4px 0;width:100%" href="#course-${s.id}">${S.sec[s.id] ? '✓ ' : ''}${s.id} ${esc(s.t)}</a>`).join('')}<h3 class="sub">이 장의 단어 ${c.words.length}개</h3>${c.words.map((w, i) => { const x = by(`c${n}-${i}`) || WD.find(y => y.fr == w[0]); return row(x, { star: 1 }) }).join('')}<div class="foot"><a class="btn" href="#words-c${n}">단어 퀴즈 풀기</a><a class="btn go" href="#course-${n}-1">${n}-1 시작하기</a></div>`;
   const s = SEC[U.course], o = orderOf(s), A = S.ans[s.id] || {}, hide = (c.n == 44 || s.id == '58-4' || s.id == '60-3') && !U.show, i = ORDER.findIndex(x => x.s == s), nx = ORDER[i + 1]?.s, pv = ORDER[i - 1]?.s;
