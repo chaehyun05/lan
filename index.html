@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>네 언어 학습지</title>
+<title>언어와 기초 상식 학습지</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gothic+A1:wght@400;700&display=swap">
 <style>
 *{box-sizing:border-box}
@@ -16,10 +16,10 @@ h1{font-size:clamp(34px,7vw,52px)}
 #cards .wait{background:#fff;color:#14243a;border:2px dashed #8492a5}
 </style></head><body>
 <script src="tabs.js"></script>
-<main><h1>네 언어 학습지</h1><p>공부할 언어를 고르세요.</p><div id="cards"></div></main>
+<main><h1>언어와 기초 상식 학습지</h1><p>공부할 것을 고르세요.</p><div id="cards"></div></main>
 <script>
 {
-const HI={fr:['Bonjour !','fr'],ja:['こんにちは','ja'],zh:['你好','zh-CN'],es:['¡Hola!','es']};
+const HI={fr:['Bonjour !','fr'],ja:['こんにちは','ja'],zh:['你好','zh-CN'],es:['¡Hola!','es'],basic:['오늘의 상식','ko']};
 document.getElementById('cards').innerHTML=LAN_LANGS.map(l=>`<a id="${l.id}" href="${l.id}/index.html" style="--c:${l.color}"><b lang="${HI[l.id][1]}">${HI[l.id][0]}</b><span><h2>${l.name}</h2><p>학습지 열기</p></span></a>`).join('');
 if(location.protocol.startsWith('http'))for(const l of LAN_LANGS)fetch(l.id+'/index.html',{method:'HEAD'}).then(r=>{if(r.status!==404)return;const a=document.getElementById(l.id);a.className='wait';a.removeAttribute('href');a.querySelector('p').textContent='아직 만드는 중이에요'}).catch(()=>{});
 }

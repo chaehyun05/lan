@@ -7,7 +7,8 @@
     { id: 'fr', name: '프랑스어', color: '#0b62b8' },
     { id: 'ja', name: '일본어', color: '#c93f26' },
     { id: 'zh', name: '중국어', color: '#b3202c' },
-    { id: 'es', name: '스페인어', color: '#a85a00' }
+    { id: 'es', name: '스페인어', color: '#a85a00' },
+    { id: 'basic', name: '기초 상식', color: '#2f6b4f' }
   ];
   const me = document.currentScript, base = new URL('.', me.src).href, now = me.dataset.lang || '';
   const css = document.createElement('style');
@@ -22,7 +23,7 @@
   document.head.append(css);
   const nav = document.createElement('nav');
   nav.className = 'lt';
-  nav.setAttribute('aria-label', '언어 고르기');
+  nav.setAttribute('aria-label', '과목 고르기');
   const add = (href, text, color, on) => {
     const a = document.createElement('a');
     a.href = href; a.textContent = text; a.style.setProperty('--lt', color);
@@ -40,5 +41,7 @@
       }).catch(() => {});
   }
   me.after(nav);
+  const cur = nav.querySelector('[aria-current]');
+  if (cur && cur.offsetLeft + cur.offsetWidth > nav.clientWidth) nav.scrollLeft = cur.offsetLeft - 60;
   window.LAN_LANGS = LANGS;
 })();

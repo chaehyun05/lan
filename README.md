@@ -12,6 +12,7 @@ GitHub Pages 켜기: Settings → Pages → Source `Deploy from a branch`, Branc
 | `ja/` | 일본어 |
 | `zh/` | 중국어 |
 | `es/` | 스페인어 |
+| `basic/` | 기초 상식 8과목 (`basic/README.md` 참고) |
 
 ## 여러 언어를 동시에 만들 때
 

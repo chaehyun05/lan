@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>기초 상식 학습지</title>
+<meta name="description" content="예절, 상식, 금융, 법률, 직장, 의전, 논리, 어휘 8과목을 하루 한 장씩 배우는 학습지.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gothic+A1:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<script src="../tabs.js" data-lang="basic"></script>
+<main class="in hub"><h1>기초 상식 학습지</h1><p>과목을 골라 하루 한 장씩 배우고 풀어요.</p>
+<div class="hubact"><button class="go" id="merge">고른 과목 오늘 분량 한 번에 받기</button><span id="msg" role="status"></span></div>
+<ul class="books" id="books"></ul></main>
+<footer class="in"><p>진도는 지금 쓰는 브라우저에만 저장돼요.</p></footer>
+<script src="books.js"></script><script src="sheet.js"></script><script src="pdf-lib.min.js"></script>
+<script>
+{
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch{return d}},off=get('lan-basic-off',[]);
+const st=BOOKS.map(b=>{const done=get('lan-basic-'+b.id,{}).done||{};let t=1;while(done[t]&&t<b.days)t++;return{...b,c:Object.keys(done).length,t,f:`${b.id}/pdf/day-${String(t).padStart(3,'0')}.pdf`}});
+books.innerHTML=st.map(b=>`<li style="--c:${b.color}">${icon(b.id,48)}<h2><a href="${b.id}/index.html">${b.name}</a></h2><p>${b.sub}</p><div class="bar"><i style="width:${b.c/b.days*100}%"></i></div><small>${b.days}일 가운데 ${b.c}일 마침 · ${b.units}단원</small><a class="btn sun" href="${b.id}/index.html">공부하기</a><a class="btn wht" href="${b.f}" download="${b.name} ${b.t}일차.pdf">오늘(${b.t}일차) PDF</a><a class="btn wht" href="${b.id}/pdf/all.pdf" download="${b.name} 전체 학습지.pdf">전체 PDF</a><label><input type="checkbox" value="${b.id}"${off.includes(b.id)?'':' checked'}>한 번에 받을 때 넣기</label></li>`).join('');
+books.onchange=()=>{try{localStorage.setItem('lan-basic-off',JSON.stringify([...books.querySelectorAll('input:not(:checked)')].map(x=>x.value)))}catch{}};
+merge.onclick=async()=>{
+  const L=st.filter(b=>books.querySelector(`[value=${b.id}]`).checked);if(!L.length){msg.textContent='과목을 하나 이상 골라 주세요.';return}
+  merge.disabled=true;
+  try{const out=await PDFLib.PDFDocument.create();
+    for(const[i,b]of L.entries()){msg.textContent=`${i+1}/${L.length} 모으는 중`;const r=await fetch(b.f);if(!r.ok)throw 0;const p=await PDFLib.PDFDocument.load(await r.arrayBuffer());(await out.copyPages(p,p.getPageIndices())).forEach(x=>out.addPage(x))}
+    const u=URL.createObjectURL(new Blob([await out.save()],{type:'application/pdf'})),a=document.createElement('a');a.href=u;a.download='오늘의 기초 상식.pdf';a.click();setTimeout(()=>URL.revokeObjectURL(u),60000);msg.textContent=`${L.length}과목을 모아 저장했어요.`;
+  }catch{msg.textContent='파일을 모으지 못했어요. 과목별 ‘오늘 PDF’로 받아 주세요.'}
+  merge.disabled=false};
+}
+</script>
+</body></html>

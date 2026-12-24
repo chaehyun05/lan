@@ -1,0 +1,26 @@
+.sheet{--c:#4a55c9;width:794px;height:1123px;box-sizing:border-box;padding:0 48px 44px;position:relative;display:flex;flex-direction:column;background:#fff;color:#1b2230;font:17px/1.55 'Gothic A1','Apple SD Gothic Neo','Noto Sans KR',sans-serif;word-break:keep-all;overflow:hidden;color-scheme:light}
+.sheet *{box-sizing:border-box}.sheet h2,.sheet h3,.sheet h4{font-family:Jua,'Gothic A1',sans-serif;font-weight:400;margin:0;line-height:1.2}
+.sheet p,.sheet ol{margin:0;padding:0}
+.s-top{margin:0 -48px;padding:26px 48px 22px;background:var(--c);color:#fff;display:flex;align-items:center;gap:20px}
+.s-day{flex:none;background:#fff;color:var(--c);border-radius:18px;min-width:86px;height:86px;padding:9px 10px;text-align:center;font:17px/1 Jua,sans-serif}.s-day b{display:block;font:400 46px/1.05 Jua,sans-serif}
+.s-ti{flex:1;min-width:0}.s-ti small{font-size:15px}.sheet .s-ti h2{font-size:34px;margin-top:3px}.s-ic{flex:none;height:58px}
+.s-sub{display:flex;justify-content:space-between;gap:20px;font-size:14px;color:#4a5262;padding:12px 0 10px}.s-sub>span:last-child{flex:none}.s-sub i{display:inline-block;width:62px;border-bottom:1px solid #8a92a0}
+.s-units{flex:1;display:flex;flex-direction:column}
+.s-units article{flex:1;display:flex;gap:18px;border-top:1.5px solid color-mix(in srgb,var(--c) 35%,#fff);padding:17px 0 10px}
+.s-units article>div{flex:1;display:flex;flex-direction:column}
+.s-n{flex:none;width:46px;height:46px;border-radius:50%;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);font:400 21px/46px Jua,sans-serif;text-align:center}
+.s-units h3{font-size:24px;color:var(--c);padding:7px 0 7px}.s-units p{font-size:18.5px;line-height:1.55;padding:2px 0}
+.sheet mark{background:linear-gradient(transparent 52%,#ffe27a 52% 94%,transparent 94%);color:inherit;font-weight:700}
+.s-write{flex:1;min-height:0;overflow:hidden;margin-top:2px}.s-write i,.s-memo i{display:block;height:36px;border-bottom:1px solid #a9b1bd}
+.tip b{color:var(--c);margin-right:4px}.tip em{font-style:normal;font-weight:700;color:#c0263a;margin:0 3px}.s-fill h4 small{font:13.5px 'Gothic A1',sans-serif;color:#4a5262;margin-left:8px}.sheet .tip{margin-top:7px;padding:8px 13px;border-radius:10px;background:color-mix(in srgb,var(--c) 8%,#fff);font-size:15.5px;line-height:1.5}
+.s-tb{border-collapse:collapse;width:100%;font-size:16px;line-height:1.2}.s-tb td,.s-tb th{border-bottom:1px solid #d3d8e0;padding:0 8px;height:35px;text-align:left}.s-tb th{color:var(--c);font:16px Jua,sans-serif;border-bottom:2px solid var(--c)}
+.s-tb td:first-child{width:170px;font-size:17.5px}.s-tb td:nth-child(n+3),.s-tb th:nth-child(n+3){width:50px;text-align:center}.s-tb td i{display:block;width:18px;height:18px;margin:auto;border:1.5px solid #8a92a0;border-radius:5px}.s-tb.big td{height:62px;font-size:19px}.s-tb.big td b{font-size:21px}
+.s-fill{flex:1;display:flex;flex-direction:column;min-height:0}.s-fill h4{font-size:20px;color:var(--c);padding:4px 0 7px}
+.s-bank{display:flex;flex-wrap:wrap;gap:5px 7px;background:color-mix(in srgb,var(--c) 9%,#fff);border-radius:12px;padding:10px 12px;margin-bottom:8px}.s-bank span{background:#fff;border-radius:7px;padding:1px 10px;font-size:15.5px;font-weight:700}
+.sheet ol{list-style-position:outside;padding-left:30px;margin-bottom:10px}.sheet li{padding:4.5px 0 4.5px 4px;font-size:16.5px;line-height:1.5}.sheet li::marker{font-weight:700;color:var(--c)}
+.gap{display:inline-block;width:104px;height:1em;border-bottom:1.8px solid #1b2230;margin:0 3px}
+.sheet li.ox{position:relative;padding-right:78px}.sheet li em{position:absolute;right:0;top:5px;font-style:normal;font-weight:700;color:var(--c)}.sheet li u{display:block;height:25px;border-bottom:1px solid #8a92a0;margin-right:8px}
+.s-memo{flex:1;min-height:0;overflow:hidden}.s-memo i:last-child{border:0}
+.s-ans{border-top:2px dashed #8a92a0;padding-top:9px;margin-top:8px;font-size:13.2px;line-height:1.5;color:#39414f}.s-ans b,.s-ans strong{color:var(--c)}.s-ans span{margin-right:11px;white-space:nowrap}
+.sheet .s-foot{position:absolute;left:48px;right:48px;bottom:14px;font-size:12.5px;color:#4a5262;display:flex;justify-content:space-between}
+.n4 article{padding:10px 0 4px}.n4 h3{font-size:21.5px;padding:3px 0}.n4 p{font-size:16.8px;line-height:1.5;padding:1px 0}.n4 .s-n{width:40px;height:40px;font-size:18px;line-height:40px}.sheet .n4 .tip{margin-top:4px;padding:5px 11px;font-size:14.6px;line-height:1.45}
