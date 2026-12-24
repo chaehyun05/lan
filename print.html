@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<!-- tools/build_pdf.py 가 PDF를 만들 때 여는 쪽입니다. ?p=full | words | card | alpha | 1~28 -->
+<html lang="ko"><head><meta charset="utf-8"><title>하루 두 장 스페인어</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
+<link rel="stylesheet" href="css/book.css">
+<style>@page{size:A4;margin:0}body{margin:0}@font-face{font-family:"Patrick Hand";src:url(fonts/patrick-hand.woff2)}</style></head>
+<body class="book"><script src="js/data.js"></script><script src="js/book.js"></script>
+<script>
+const p=new URLSearchParams(location.search).get('p')||'full';
+document.body.innerHTML=p==='full'?BOOK.full():/^\d+$/.test(p)?BOOK.day(+p):BOOK.section(p,{});
+document.title=p==='full'?'하루 두 장 스페인어':/^\d+$/.test(p)?`스페인어 ${p}일`:'스페인어 '+BOOK.sections.find(s=>s.id===p).t;
+</script></body></html>
