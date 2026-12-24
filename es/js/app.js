@@ -104,7 +104,7 @@ function mark(r){const c=Q.L[Q.i];c.res=r;if(r)Q.ok++;else Q.miss.push(c.w);if(c
 
 /* 주소: #study-d5, #book-ans, #words-d3 */
 function go(h){if(location.hash==='#'+h)route();else location.hash=h}
-const up=()=>{const t=$('tabs');if(t.getBoundingClientRect().top<=0||scrollY>t.offsetTop)scrollTo(0,document.querySelector('.top').offsetHeight)};
+const up=()=>{const t=$('tabs');if(t.getBoundingClientRect().top<=0||scrollY>t.offsetTop){const h=document.querySelector('.top');scrollTo(0,h.offsetTop+h.offsetHeight)}};
 function route(first){const[t,...r]=location.hash.slice(1).split('-'),id=r.join('-'),n=/^d([1-9]|1\d|2[0-8])$/.test(id)?+id.slice(1):0;S.tab=VIEW[t]?t:'study';
  if(S.tab==='study'){if(n&&n!==S.day){S.day=n;S.step='w';Q=null}else if(n)S.step='w'}
  if(S.tab==='book'){if(BOOK.sections.some(s=>s.id===id)){S.sec=id;if(n)S.day=n}else S.sec='d'+S.day}
