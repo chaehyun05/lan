@@ -45,3 +45,5 @@ footer{border-top:1px solid var(--line);padding-block:16px 40px;color:var(--sub)
 @media(max-width:480px){.acts,.acts .btn{flex:1}.acts .btn{white-space:nowrap;padding-inline:8px}}
 .learn .tip{margin-top:12px;padding:10px 15px;border-radius:10px;background:var(--soft)}.learn .tip b{color:var(--tint)}
 .learn .tip em{color:var(--no)}
+
+div.learn .hj{margin-top:10px;font-size:16.5px;gap:4px 20px}.card .hj,.fb .hj{font-size:16px;margin:8px 0}.card .hj{justify-content:flex-start}.card .hj span{font-size:inherit;font-family:inherit;line-height:1.5}.hide .hj,.hide .hz{visibility:hidden}

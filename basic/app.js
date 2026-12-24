@@ -20,6 +20,8 @@ function chrome(){
   const to=tab=='book'?'book':'day';
   LAN_SIDE($('#side'),`<details${matchMedia('(min-width:861px)').matches?' open':''}><summary>목차에서 고르기</summary>${BOOK.parts.map((p,i)=>{const L=D.filter(d=>d.p==i),f=L.filter(d=>S.done[d.d]).length;return`<details class="part" data-pt="${i}"><summary>${i+1}. ${esc(p.t)}<small>${f}/${L.length}</small></summary>${L.map(d=>`<a href="#${to}-${d.d}"${d.d==n&&(tab=='day'||tab=='book')?' aria-current="page"':''}><i>${S.done[d.d]?'✓':d.d}</i><span>${esc(d.k=='learn'&&d.u.length>1?d.t+' 외':d.t)}</span></a>`).join('')}</details>`}).join('')}</details>`,tab=='day'||tab=='book'?n:'');
 }
+// 문제를 푼 뒤에는 그 문제에 나온 한자어만 풀어 준다
+const hanjaOf=x=>hanja((x.hj||[]).filter(h=>(x.s+' '+(x.x||'')).includes(h[0])));
 const item=(d,x)=>({...x,d:d.d});
 function choices(x){
   const d=D[x.d-1],r=Math.random,own=questions(BOOK,d).g.map(y=>y.a);
@@ -38,7 +40,7 @@ function quizHTML(){
   if(x.k=='ox')b=['O','X'].map(o=>`<button class="oxb${done?o==x.a?' right':o==p?' bad':'':''}" data-op="${o}"${done?' disabled':''}>${o}</button>`).join('');
   if(x.k=='q')b=done?'':'<button data-op="?">답 보기</button>';
   const good=p==x.a;
-  return`<div class="qz"><p class="cnt">${quiz.i+1} / ${quiz.L.length}</p><p class="qs">${x.k=='g'?gap(x.s,done?`<mark>${esc(x.a)}</mark>`:'<i class="gap"></i>'):esc(x.s)}</p><div class="ops ${x.k}">${b}</div>${done?`<div class="fb" role="status">${x.k=='q'&&p=='?'?`<p><b>답</b> ${esc(x.x)}</p><p><button data-self="1" class="go">맞았어요</button> <button data-self="0">틀렸어요</button></p>`:`<p><b>${good?'맞았어요!':'아쉬워요.'}</b> ${x.x?esc(x.x):good?'':'정답은 ‘'+esc(x.a)+'’'}</p><p><button class="go" data-next>다음</button></p>`}</div>`:''}</div>`;
+  return`<div class="qz"><p class="cnt">${quiz.i+1} / ${quiz.L.length}</p><p class="qs">${x.k=='g'?gap(x.s,done?`<mark>${esc(x.a)}</mark>`:'<i class="gap"></i>'):esc(x.s)}</p><div class="ops ${x.k}">${b}</div>${done?`<div class="fb" role="status">${x.k=='q'&&p=='?'?`<p><b>답</b> ${esc(x.x)}</p>${hanjaOf(x)}<p><button data-self="1" class="go">맞았어요</button> <button data-self="0">틀렸어요</button></p>`:`<p><b>${good?'맞았어요!':'아쉬워요.'}</b> ${x.x?esc(x.x):good?'':'정답은 ‘'+esc(x.a)+'’'}</p>${hanjaOf(x)}<p><button class="go" data-next>다음</button></p>`}</div>`:''}</div>`;
 }
 function mark(ok){const x=quiz.L[quiz.i],k=x.d+'.'+x.id;if(ok){quiz.ok++;if(tab=='wrong')delete S.wrong[k]}else S.wrong[k]=1;save()}
 function advance(){quiz.i++;next0();if(!quiz.L[quiz.i]&&quiz.day){S.done[quiz.day]=1;save()}draw()}
@@ -49,7 +51,7 @@ function dayHTML(){
   if(d.k!='test')h+=`<div class="steps"><button data-step="learn" aria-pressed="${step=='learn'}">배우기</button><button data-step="quiz" aria-pressed="${step=='quiz'}">풀어 보기</button></div>`;
   if(step=='quiz'||d.k=='test'){if(!quiz){const Q=questions(BOOK,d);start([...Q.g,...Q.q].map(x=>item(d,x)),n)}return h+quizHTML()}
   h+=`<p><button data-hide aria-pressed="${hide}">${hide?'핵심어 보이기':'핵심어 가리기'}</button></p><div class="learn${hide?' hide':''}">`;
-  h+=d.k=='table'?`<table><tr><th>${us[0].h[0]}</th><th>${us[0].h[1]}</th></tr>${us[0].r.slice(...d.s).map(x=>`<tr><td><mark tabindex="0">${esc(x[0])}</mark></td><td>${esc(x[1])}</td></tr>`).join('')}</table>`:us.map(u=>`<article><b>${u.n}</b><div><h3>${esc(u.t)}</h3>${u.f.map(f=>`<p>${hl(f).replace('<mark>','<mark tabindex="0">')}</p>`).join('')}${tip(u)}</div></article>`).join('');
+  h+=d.k=='table'?`<table><tr><th>${us[0].h[0]}</th><th>${us[0].h[1]}</th></tr>${us[0].r.slice(...d.s).map(x=>`<tr><td><mark tabindex="0">${esc(x[0])}</mark></td><td>${esc(x[1])}</td></tr>`).join('')}</table>`:us.map(u=>`<article><b>${u.n}</b><div>${(x=>`<h3>${x.t}</h3>`+x.f.map(f=>`<p>${f.replace('<mark>','<mark tabindex="0">')}</p>`).join('')+x.tip+x.hj)(learn(u))}</div></article>`).join('');
   return h+`</div><p><button class="go big" data-step="quiz">풀어 보기</button></p>`;
 }
 const all=()=>U.flatMap(u=>u.r?u.r.map(x=>x[1]+' → ['+x[0]+']'):(u.f||[]));
@@ -57,7 +59,7 @@ function cardHTML(){
   if(!card){const p=BOOK.parts[D[n-1].p],s=card===null?'part':'';card={part:D[n-1].p,L:null,i:0,open:false}}
   if(!card.L){const us=card.part=='all'?U:BOOK.parts[card.part].u;card.L=mix(us.flatMap(u=>u.r?u.r.map(x=>x[1]+' → ['+x[0]+']'):(u.f||[])),Math.random);card.i=0;card.open=false}
   const f=card.L[card.i];
-  return`<div class="title"><h2>핵심 카드</h2><label>범위 <select id="cp"><option value="all">전체</option>${BOOK.parts.map((p,i)=>unitsHas(p)?`<option value="${i}"${card.part===i?' selected':''}>${i+1}. ${esc(p.t)}</option>`:'').join('')}</select></label></div>${f?`<button class="card" data-open><small>${card.i+1} / ${card.L.length}</small><span>${card.open?hl(f):gap(f)}</span><em>${card.open?'다음 카드로 넘어가세요':'눌러서 답 보기'}</em></button><p class="ops"><button data-back ${card.i?'':'disabled'}>이전</button><button class="go" data-fwd>다음</button></p>`:`<div class="end"><p>카드를 모두 봤어요.</p><button data-re>다시 섞기</button></div>`}`;
+  return`<div class="title"><h2>핵심 카드</h2><label>범위 <select id="cp"><option value="all">전체</option>${BOOK.parts.map((p,i)=>unitsHas(p)?`<option value="${i}"${card.part===i?' selected':''}>${i+1}. ${esc(p.t)}</option>`:'').join('')}</select></label></div>${f?`<button class="card" data-open><small>${card.i+1} / ${card.L.length}</small><span>${card.open?hl(f):gap(f)}</span>${card.open?hanjaOf({s:f,hj:U.find(u=>u.f?.includes(f))?.hj}):''}<em>${card.open?'다음 카드로 넘어가세요':'눌러서 답 보기'}</em></button><p class="ops"><button data-back ${card.i?'':'disabled'}>이전</button><button class="go" data-fwd>다음</button></p>`:`<div class="end"><p>카드를 모두 봤어요.</p><button data-re>다시 섞기</button></div>`}`;
 }
 const unitsHas=p=>p.u.some(u=>u.r||(u.f||[]).length);
 function wrongHTML(){

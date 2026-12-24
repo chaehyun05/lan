@@ -15,6 +15,29 @@ BOOKS = [
 THIRD = {"finance": 1, "law": 2, "career": 3, "protocol": 4, "logic": 5, "words": 6}
 
 
+def hanja():
+    """words-hanja.txt: 앞은 단원별 한자어, 빈 줄 뒤는 글자별 뜻과 소리. 단원 번호 → [[낱말, 한자, [[글자, 뜻과 소리]]]]"""
+    a, b = (SRC / "words-hanja.txt").read_text().strip().split("\n\n")
+    D = {}
+    for x in b.replace("\n", "|").split("|"):
+        c, m = x.split(" ", 1)
+        assert c not in D, ("두 번 적은 글자", c)
+        D[c] = m
+    H, used = {}, set()
+    for l in a.split("\n"):
+        n, rest = l.split(" ", 1)
+        H[int(n)] = L = []
+        for w, h in re.findall(r"([가-힣][가-힣 ]*)=([^가-힣=]+?)(?= [가-힣]|$)", rest):
+            cs, sy, out = h.replace(" ", ""), w.replace(" ", ""), []
+            for i, c in enumerate(cs):
+                ms = D[c].split("/"); used.add(c)
+                m = next((x for x in ms if x[-1] == sy[i]), ms[0])
+                out.append([c, m if m[-1] == sy[i] else f"{m}({sy[i]})"])
+            L.append([w, h, out])
+    assert used == set(D), ("안 쓰는 글자", set(D) - used)
+    return H
+
+
 def toc(book, src):
     lines = (SRC / f"toc{src}.txt").read_text().splitlines()
     if src == 3:
@@ -70,6 +93,9 @@ def chunks(us):
 def build(b):
     book, name, sub, color, src, note = b
     U, parts, days = units(book), [], []
+    if book == "words":
+        for n, h in hanja().items():
+            U[n]["hj"] = h
     for pi, p in enumerate(toc(book, src)):
         run = []
 

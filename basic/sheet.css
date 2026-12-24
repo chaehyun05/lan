@@ -24,3 +24,7 @@
 .s-ans{border-top:2px dashed #8a92a0;padding-top:9px;margin-top:8px;font-size:13.2px;line-height:1.5;color:#39414f}.s-ans b,.s-ans strong{color:var(--c)}.s-ans span{margin-right:11px;white-space:nowrap}
 .sheet .s-foot{position:absolute;left:48px;right:48px;bottom:14px;font-size:12.5px;color:#4a5262;display:flex;justify-content:space-between}
 .n4 article{padding:10px 0 4px}.n4 h3{font-size:21.5px;padding:3px 0}.n4 p{font-size:16.8px;line-height:1.5;padding:1px 0}.n4 .s-n{width:40px;height:40px;font-size:18px;line-height:40px}.sheet .n4 .tip{margin-top:4px;padding:5px 11px;font-size:14.6px;line-height:1.45}
+.hz{font-family:'Gothic A1','Noto Sans KR','Noto Sans CJK KR','Apple SD Gothic Neo','Malgun Gothic',sans-serif;font-weight:400;font-style:normal;white-space:nowrap}
+.hj{display:flex;flex-wrap:wrap;gap:2px 16px;font-size:15px;line-height:1.5;margin-top:6px}.hj b{font:400 14px/1.6 Jua,sans-serif;color:var(--c);width:100%}.hj em{font-style:normal;font-weight:700}
+.sheet .hj{font-size:14.2px;gap:0 14px;margin-top:5px}.sheet .hj b{width:auto;font-size:14px}.sheet .n4 .hj{font-size:13.4px;margin-top:3px}
+.sheet .hj+.s-write{contain:size}.hj .hz{font-size:1.12em}

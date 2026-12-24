@@ -39,7 +39,7 @@ def main():
     tmp = ROOT / "tools" / f"_print{os.getpid()}.html"
     head = f'<!doctype html><html lang="ko"><head><meta charset="utf-8">{fonts()}<style>{CSS}</style></head><body>'
     with sync_playwright() as p:
-        b = p.chromium.launch()
+        b = p.chromium.launch(executable_path=os.environ.get("CHROME"))
         g = b.new_page(viewport={"width": 794, "height": 1123})
         for bk in data.BOOKS:
             if only and bk[0] not in only:
