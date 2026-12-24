@@ -1,6 +1,6 @@
 # 하루 한 장 학습지
 
-사이트 주소(GitHub Pages를 켠 뒤): https://chaehyun05.github.io/hanjang/
+사이트 주소(GitHub Pages를 켠 뒤): https://chaehyun05.github.io/lan/
 
 GitHub Pages 켜기: Settings → Pages → Source `Deploy from a branch`, Branch `main` / `(root)` → Save
 
