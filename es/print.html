@@ -1,12 +1,22 @@
 <!DOCTYPE html>
-<!-- tools/build_pdf.py 가 PDF를 만들 때 여는 쪽입니다. ?p=full | words | card | alpha | 1~28 -->
+<!-- tools/build_pdf.py 가 PDF를 만들 때 여는 쪽입니다. ?p=full | words | card | alpha | 1~28 (28일 여행), course | cwords | c1~c44 (교재) -->
 <html lang="ko"><head><meta charset="utf-8"><title>하루 두 장 스페인어</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="css/book.css">
 <style>@page{size:A4;margin:0}body{margin:0}@font-face{font-family:"Patrick Hand";src:url(fonts/patrick-hand.woff2)}</style></head>
 <body class="book"><script src="js/data.js"></script><script src="js/book.js"></script>
+<script src="js/course/p1.js"></script><script src="js/course/p2.js"></script><script src="js/course/p3.js"></script><script src="js/course/p4.js"></script><script src="js/course/p5.js"></script><script src="js/course.js"></script><script src="js/cbook.js"></script>
 <script>
-const p=new URLSearchParams(location.search).get('p')||'full';
-document.body.innerHTML=p==='full'?BOOK.full():/^\d+$/.test(p)?BOOK.day(+p):BOOK.section(p,{});
-document.title=p==='full'?'하루 두 장 스페인어':/^\d+$/.test(p)?`스페인어 ${p}일`:'스페인어 '+BOOK.sections.find(s=>s.id===p).t;
+const p=new URLSearchParams(location.search).get('p')||'full',N=/^\d+$/;
+let TITLE='',MAP=null;
+async function make(){
+ await Promise.all([400,500,600,700,800].map(w=>document.fonts.load(w+' 12px Pretendard','가a')).concat(document.fonts.load('12px "Patrick Hand"','a')));
+ const st=document.createElement('div');document.body.append(st);CBOOK.setStage(st);let h;
+ if(p==='course'){h=CBOOK.full();TITLE='하루 두 장 스페인어 교재'}
+ else if(p==='cwords'){h=CBOOK.words();TITLE='스페인어 교재 단어장'}
+ else if(/^c\d+$/.test(p)){const c=COURSE.chaps[p.slice(1)-1],r=CBOOK.chapter(c);h=r.html;MAP=r.map;TITLE=`스페인어 ${c.no}장 ${c.t}`}
+ else if(p==='full'){h=BOOK.full();TITLE='하루 두 장 스페인어'}
+ else if(N.test(p)){h=BOOK.day(+p);TITLE=`스페인어 ${p}일`}
+ else{h=BOOK.section(p,{});TITLE='스페인어 '+BOOK.sections.find(s=>s.id===p).t}
+ document.body.innerHTML=h;document.title=TITLE;return MAP}
 </script></body></html>
