@@ -1,27 +1,46 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>언어와 기초 상식 학습지</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gothic+A1:wght@400;700&display=swap">
+<title>하루 한 장 | 오늘의 학습지</title>
+<meta name="description" content="오늘 공부할 과목을 고르면 오늘 분량을 PDF 하나로 묶어 주는 학습지 모음. 외국어, 자격증, 기초 상식.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd02e'/%3E%3Cpath d='M9 6h14v20H9z' fill='%23fff' stroke='%231d1a16' stroke-width='2'/%3E%3Cpath d='M12 12l3 3 5-6' fill='none' stroke='%23d3261d' stroke-width='2.5'/%3E%3C/svg%3E">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#fff;color:#14243a;font:17px/1.6 'Gothic A1','Apple SD Gothic Neo','Noto Sans KR',sans-serif;word-break:keep-all}
-main{max-width:1000px;margin:auto;padding:36px 20px 60px}
-h1,h2{font-family:Jua,'Gothic A1',sans-serif;font-weight:400;line-height:1.1;margin:0}
-h1{font-size:clamp(34px,7vw,52px)}
-#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px;margin-top:26px}
-#cards a{display:flex;flex-direction:column;justify-content:space-between;min-height:190px;padding:22px 24px;border-radius:16px;background:var(--c);color:#fff;text-decoration:none}
-#cards a:focus-visible{outline:4px solid #ffb800;outline-offset:3px}
-#cards h2{font-size:34px}#cards p{margin:4px 0 0}#cards b{font:400 44px/1.15 Jua,'Hiragino Sans','Noto Sans SC',sans-serif}
-#cards .wait{background:#fff;color:#14243a;border:2px dashed #8492a5}
+*{box-sizing:border-box;min-width:0}h1,h2,h3,p{margin:0}
+.hero{background:#ffd02e;color:#1d1a16;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:24px;align-items:center;min-height:270px;padding-block:30px;overflow:hidden}
+.hero h1{font-size:clamp(40px,6.4vw,68px);line-height:1.04}.hero p{font-size:18px;margin-top:12px;max-width:30em}
+.pile{position:relative;height:210px}.pile div{position:absolute;left:50%;top:0;width:150px;height:205px;margin-left:-75px;background:#fff;border:2.5px solid #1d1a16;border-radius:10px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.pile div::before{content:attr(data-n);display:block;background:var(--c);border-bottom:2.5px solid #1d1a16;padding:9px 11px;font:18px/1.2 Jua,sans-serif;white-space:nowrap}.pile div::after{content:"";display:block;height:130px;margin:14px 12px;background:repeating-linear-gradient(#1d1a1626 0 2px,transparent 2px 19px)}.pile .blank{border-style:dashed;background:none}.pile .blank::before{background:none;border-style:dashed;content:"비어 있어요"}
+main{padding-block:22px 130px}.ct{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;background:#c6e94b;color:#1d1a16;border:2px solid var(--ink);border-radius:16px;padding:12px 18px;text-decoration:none;min-height:60px}.ct b{font:400 25px Jua,sans-serif}.ct span{flex:1 1 200px}.ct i{font:17px Jua,sans-serif;text-decoration:underline;text-underline-offset:4px}#m>h2{font-size:28px;margin:30px 0 12px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,268px),1fr));gap:14px}
+.c{border:2px solid var(--ink);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}.c label{display:flex;gap:12px;align-items:center;background:var(--c);color:#1d1a16;padding:12px 16px;cursor:pointer;min-height:62px;font:25px/1.1 Jua,sans-serif}
+.c label:focus-within{outline:3px solid var(--red);outline-offset:-5px;border-radius:14px}.c input{appearance:none;flex:none;margin:0;width:32px;height:32px;min-height:0!important;padding:0!important;border:2.5px solid #1d1a16!important;border-radius:9px!important;background:#fff!important;display:grid;place-items:center;outline:0!important;cursor:pointer}.c input:checked::after{content:"";width:19px;height:10px;border:solid var(--red);border:solid #d3261d;border-width:0 0 5px 5px;transform:translate(1px,-3px) rotate(-48deg)}
+.c>div{padding:13px 16px 14px;display:flex;flex-direction:column;gap:8px;flex:1}.c .t{flex:1;font-weight:600;line-height:1.4}.c .t small{display:block;font-weight:400;color:var(--mut);font-size:14px}.c u{display:block;height:12px;border:2px solid var(--ink);border-radius:8px;overflow:hidden}.c u i{display:block;height:100%;background:var(--c)}.c .k{font-size:14px;color:var(--mut)}
+.c nav{display:flex;gap:8px;flex-wrap:wrap}.c nav>*{flex:1 1 auto;min-height:44px;padding:6px 12px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+#go{position:fixed;inset:auto 0 0;z-index:9;background:var(--bg);border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:12px calc(12px + env(safe-area-inset-bottom))}#go .s{flex:1 1 240px}#go .s b{font:20px/1.3 Jua,sans-serif;display:block}#go .s span{color:var(--mut);font-size:15px}#go label{display:flex;gap:8px;align-items:center;min-height:44px}#go input{width:22px;height:22px}#go button{font-size:19px!important;min-height:54px;padding:8px 26px}#go button:disabled{opacity:.4}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);min-height:0;padding-block:22px 0;gap:14px}.pile{height:112px}.ct i{margin-left:auto}#go{gap:4px 14px}#go .s{flex-basis:100%}#go .s span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#go button{flex:1 0 100%}#go label{font-size:15px}main{padding-bottom:230px}}
 </style></head><body>
 <script src="tabs.js"></script>
-<main><h1>언어와 기초 상식 학습지</h1><p>공부할 것을 고르세요.</p><div id="cards"></div></main>
+<header class="hero band"><div><h1>오늘은 뭐 할까요?</h1><p>할 과목을 고르면 오늘 분량만 모아서 PDF 하나로 만들어 드려요.</p></div><div class="pile" id="pile" aria-hidden="true"></div></header>
+<main class="band"><a class="ct" href="code/index.html"><b>코테</b><span id="ct"></span><i>일정표 열기</i></a><div id="m"></div></main>
+<div id="go" class="band"><div class="s"><b id="sum"></b><span id="msg" role="status"></span></div><label><input type="checkbox" id="cv" checked>할 일 표 넣기</label><label><input type="checkbox" id="sp">과목별로 따로</label><button class="go" id="dl">오늘 분량 받기</button></div>
+<script src="code/plan.js"></script><script src="today-data.js"></script><script src="today.js"></script>
 <script>
 {
-const HI={fr:['Bonjour !','fr'],ja:['こんにちは','ja'],zh:['你好','zh-CN'],es:['¡Hola!','es'],basic:['오늘의 상식','ko']};
-document.getElementById('cards').innerHTML=LAN_LANGS.map(l=>`<a id="${l.id}" href="${l.id}/index.html" style="--c:${l.color}"><b lang="${HI[l.id][1]}">${HI[l.id][0]}</b><span><h2>${l.name}</h2><p>학습지 열기</p></span></a>`).join('');
-if(location.protocol.startsWith('http'))for(const l of LAN_LANGS)fetch(l.id+'/index.html',{method:'HEAD'}).then(r=>{if(r.status!==404)return;const a=document.getElementById(l.id);a.className='wait';a.removeAttribute('href');a.querySelector('p').textContent='아직 만드는 중이에요'}).catch(()=>{});
+const $=i=>document.getElementById(i),D=TODAY.D,ids=Object.keys(D),esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const o=TODAY.get('today-opt',{cv:true,sp:false});let pick=TODAY.get('today-pick',[]).filter(i=>D[i]),last=null;$('cv').checked=o.cv;$('sp').checked=o.sp;
+const card=id=>{const s=D[id],t=TODAY.next(id),n=TODAY.count(id),all=s.u.length,end=n>=all;return`<article class="c" style="--c:${s.color}"><label><input type="checkbox" value="${id}"${pick.includes(id)?' checked':''}>${s.name}</label><div><p class="t"><small>${end?'모두 마쳤어요. 마지막 분량이에요':'오늘 분량'}</small>${t.map(u=>esc(u[1])).join('<br>')}</p><u><i style="width:${n/all*100}%"></i></u><p class="k">${all.toLocaleString()}${s.unit} 가운데 ${n} 끝냄</p><nav><a class="btn" href="${s.href}">공부하기</a>${end?'':`<button data-ok="${id}">다 풀었어요</button>`}${last?.id===id?`<button data-undo>되돌리기</button>`:''}</nav></div></article>`};
+const draw=()=>{const y=scrollY;$('m').innerHTML=[...new Set(ids.map(i=>D[i].group))].map(g=>`<h2>${g}</h2><div class="g">${ids.filter(i=>D[i].group===g).map(card).join('')}</div>`).join('');bar();scrollTo(0,y)};
+const bar=()=>{const L=ids.filter(i=>pick.includes(i)),n=L.length,step=Math.min(62,230/Math.max(1,n-1));
+ $('pile').innerHTML=n?L.map((i,k)=>`<div data-n="${D[i].name}" style="--c:${D[i].color};transform:translateX(${(k-(n-1)/2)*step}px) translateY(${8+(k*37%3)*4}px) rotate(${n>1?(k/(n-1)-.5)*14:-3}deg)"></div>`).join(''):'<div class="blank" style="transform:rotate(-4deg)"></div>';
+ $('sum').textContent=n?`${n}과목을 골랐어요`:'과목을 골라 주세요';$('msg').textContent=L.map(i=>D[i].name).join(', ');$('dl').disabled=!n};
+$('m').addEventListener('change',e=>{const v=e.target.value;pick=e.target.checked?[...pick,v]:pick.filter(i=>i!==v);TODAY.set('today-pick',pick);bar()});
+$('m').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=b.dataset.ok;
+ if(f){last={id:f,k:TODAY.next(f).map(u=>u[0])};last.k.forEach(k=>TODAY.put(f,k,true));draw();document.querySelector('[data-undo]').focus({preventScroll:true})}
+ else if('undo'in b.dataset){const l=last;l.k.forEach(k=>TODAY.put(l.id,k,false));last=null;draw();document.querySelector(`[data-ok="${l.id}"]`)?.focus({preventScroll:true})}});
+for(const i of['cv','sp'])$(i).onchange=()=>TODAY.set('today-opt',{cv:$('cv').checked,sp:$('sp').checked});
+$('dl').onclick=()=>TODAY.save(ids.filter(i=>pick.includes(i)),{btn:$('dl'),msg:$('msg'),cover:$('cv').checked,split:$('sp').checked});
+{const c=CODE,L=c.S.a?(c.map()[c.now()]||[]):[],t=c.S.todo.filter(x=>x.d===c.now()&&!x.ok).length+c.S.re.filter(x=>x.d<=c.now()&&!x.ok).length;$('ct').textContent=c.S.a?(L.length?`오늘은 ${c.D[L[0]].t}, 문제 2개`:'오늘은 계획에 없는 날이에요')+(t?`. 할 일 ${t}개가 더 있어요`:''):'8주 계획과 할 일을 달력으로 챙겨요'}
+draw();addEventListener('pageshow',e=>e.persisted&&draw());
 }
 </script>
 </body></html>

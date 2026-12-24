@@ -31,12 +31,12 @@ const top_=()=>{const t=today(),n=C.filter(c=>S.done[c.id]!=null).length,a=$('dl
  const w=Object.keys(S.weak).length;$('tabs').innerHTML=VS.map(v=>`<a href="#${v[0]==='sheet'?cur:v[0]}" ${v[0]===view||(v[0]==='abc'&&view==='sounds')||(v[0]==='hsk'&&view==='mock')?'aria-current="page"':''}>${v[1]}${v[0]==='review'&&w?' '+w:''}</a>`).join('');
  const lk=(h,t,on,ic='')=>`<a href="#${h}" ${on?'aria-current="true"':''}>${ic}<span>${t}</span></a>`,pre={book:'book-',words:'words-'}[view]||'',at=view==='sheet'?cur:sec;
  const sd=$('side'),y=sd.scrollTop,o=sd.querySelector('details'),op=o?o.open:innerWidth>860,was={};sd.querySelectorAll('[data-pt]').forEach(d=>was[d.dataset.pt]=d.open);const now=isC(at)?CI[at].pt:/^[dw]\d/.test(at)?'t':0,def=now||CI[t].pt;
- const ic=(k,x)=>`<i class="${S.done[k]!=null?'done':''}" ${S.done[k]!=null?`title="${+S.done[k]}점"`:''}>${x}</i>`,grp=(id,t,h)=>`<details data-pt="${id}" ${(id===now&&top_.at!==at)||(was[id]??id===def)?'open':''}><summary>${t}</summary>${h}</details>`;
+ const ic=(k,x)=>`<i class="${S.done[k]!=null?'done':''}" ${S.done[k]!=null?`title="${S.done[k]===true?'완료':S.done[k]+'점'}"`:''}>${x}</i>`,grp=(id,t,h)=>`<details data-pt="${id}" ${(id===now&&top_.at!==at)||(was[id]??id===def)?'open':''}><summary>${t}</summary>${h}</details>`;
  sd.innerHTML=`<details ${op?'open':''}><summary>목차에서 고르기</summary><nav aria-label="목차"><h3>시작</h3>${lk('abc','병음표',view==='abc')+lk('sounds','성조와 발음',view==='sounds')}<h3>전 과정</h3>${P.map((p,i)=>grp(i+1,`PART ${i+1} ${p.t}`,C.filter(c=>c.pt===i+1).map(c=>lk(pre+c.id,c.t,c.id===at,ic(c.id,c.n||'+'))).join(''))).join('')}${grp('t','여행 속성 20일',WK.map((w,i)=>`<h3>${i+1}주 ${w}</h3>`+wd(i).filter(k=>view!=='words'||k[0]==='d').map(k=>lk(pre+k,k[0]==='w'?'확인 시험':L[k.slice(1)-1].t,k===at,ic(k,k[0]==='w'?'✓':k.slice(1)))).join('')).join(''))}<h3>모아 보기</h3>${lk('words','단어장',view==='words'&&!sec)+lk('words-mine','내가 추가한 단어',sec==='mine')+lk('cards','표현 찾기',view==='cards')+lk('mock','실전 모의고사',view==='mock')}</nav></details>`;top_.at=at;sd.scrollTop=y;
  document.body.classList.toggle('nohg',!S.hg)};
 let sec='',app_=0;
 let view='sheet';
-const head=(t,p,k)=>`<div class="sh"><div><h2>${t}</h2><p>${p}</p></div>${k&&S.done[k]!=null?`<div class="score" aria-label="최고 점수">${S.done[k]}점</div>`:''}</div>`;
+const head=(t,p,k)=>`<div class="sh"><div><h2>${t}</h2><p>${p}</p></div>${k&&S.done[k]!=null?`<div class="score" aria-label="최고 점수">${S.done[k]===true?'완료':S.done[k]+'점'}</div>`:''}</div>`;
 const pdfl=k=>`<p class="pdfl"><a href="${fl(k)}" download="${E(fnm(k))}">이 장 PDF 저장</a><a href="#book-${k}">문제집 쪽 보기</a></p>`;
 const hgbox=()=>`<label for="hg"><input type="checkbox" id="hg" ${S.hg?'checked':''}>한글 발음 보기</label>`;
 // 학습지

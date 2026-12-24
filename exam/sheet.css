@@ -1,0 +1,26 @@
+/* 학습지(A4 794×1123px)와 정답 카드 */
+.sh,.ac,.mk{--on:#1d1a16;--red:#c8241b;color:#1d1a16;font:14px/1.5 "IBM Plex Sans KR","Noto Sans CJK KR","Apple SD Gothic Neo",sans-serif;word-break:keep-all;overflow-wrap:anywhere;background:#fff}
+.sh *,.ac *,.mk *{box-sizing:border-box;margin:0;min-width:0}
+.sh{width:794px;height:1123px;display:flex;flex-direction:column;overflow:hidden;position:relative;text-align:left}
+.sh h2,.sh h3,.sh .no,.sh .rec,.ac h3,.ac dt,.mk h2,.mk h3,.sh .memo>b,.sh footer{font-family:Jua,"IBM Plex Sans KR",sans-serif;font-weight:400}
+.sh>header{background:var(--s);display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:22px 40px 18px}
+.sh .no{min-width:66px;height:66px;padding:0 10px;border-radius:33px;background:#1d1a16;color:#fff;display:grid;place-items:center;font-size:32px}
+.sh header p{font-size:13.5px}.sh header em{font-style:normal;margin-left:8px}.sh .nw{background:#fff;border-radius:9px;padding:1px 9px}.sh h2{font-size:31px;line-height:1.15}
+.sh .rec{list-style:none;padding:0;display:flex;background:#fff;border:2px solid #1d1a16;border-radius:12px}.sh .rec li{width:74px;height:54px;padding:3px 9px;font-size:13px}.sh .rec li+li{border-left:2px solid #1d1a16}
+.sh .fit{flex:1;margin:16px 40px 0;display:flex;flex-direction:column;justify-content:space-between}
+.sh .core{border:2px solid #1d1a16;border-radius:16px;padding:12px 18px}.sh ul{padding-left:18px}.sh .core li{margin:3px 0}.sh .core li::marker{color:#1d1a16}
+.sh table{width:100%;border-collapse:collapse;margin:7px 0;font-size:13.4px;line-height:1.42}.sh th{background:var(--s);text-align:left;font-weight:600}.sh td,.sh th{padding:3.5px 9px;border:1px solid #cbc5b6;vertical-align:top}.sh td:first-child{min-width:94px}
+.sh pre,.mk pre{font:12.6px/1.45 "DejaVu Sans Mono","Noto Sans Mono CJK KR",monospace;background:#f5f2ea;border-radius:9px;padding:7px 12px;margin:6px 0;white-space:pre-wrap}.sh code,.ac code,.mk code{font-family:"DejaVu Sans Mono","Noto Sans Mono CJK KR",monospace;font-size:.92em;background:#f5f2ea;border-radius:4px;padding:0 4px}
+.sh .memo{background:#fff0a8;border-radius:12px;padding:9px 16px;margin-top:10px;display:flex;gap:12px}.sh .memo>b{flex:none;color:var(--red);font-size:16px}.sh .memo>span{flex:1}
+.sh .fit>h3{font-size:18.5px;margin:12px 0 2px;display:flex;align-items:baseline;gap:10px}.sh h3 small{font:13px "IBM Plex Sans KR",sans-serif;color:#655e4f}
+.ln{display:flex;gap:10px;padding:3px 0;align-items:baseline}.ln>b{flex:none;min-width:22px;color:var(--red);font:17px/1.2 Jua,sans-serif}.ln>span{flex:1}
+.sh .gap,.exg .gap{display:inline-block;border-bottom:2px solid currentColor;height:1.1em;margin:0 3px;vertical-align:-3px}.sh .ox{font:19px/1 Jua,sans-serif;flex:none;border:2px solid #cbc5b6;border-radius:16px;padding:3px 13px}
+.sh .mt{display:grid;grid-template-columns:1fr 14px 110px 1.15fr;gap:4px 8px;align-items:center;padding:3px 10px}.sh .mt i{font-size:9px;font-style:normal}.sh .mt i+i{justify-self:end}
+.mc ol{list-style:none;padding:0 0 0 32px;display:grid;gap:1px 18px}.mc ol.two{grid-template-columns:1fr 1fr}.mc li{display:flex;gap:7px}.mc li b{font-weight:400}
+.sh>footer{margin:10px 40px 20px;padding-top:7px;border-top:1.5px solid #cbc5b6;display:flex;justify-content:space-between;font-size:13px;color:#655e4f}
+.ac{width:348px;font-size:12.6px;line-height:1.5;break-inside:avoid;padding-bottom:16px}
+.ac h3{background:var(--s);border:2px solid #1d1a16;border-radius:12px 12px 0 0;padding:5px 12px;font-size:16px;line-height:1.25;display:flex;gap:9px}.ac h3 b{font-weight:400}
+.ac dl{border:2px solid #1d1a16;border-top:0;border-radius:0 0 12px 12px;padding:6px 12px;display:grid;grid-template-columns:38px 1fr;gap:3px 8px;margin-bottom:7px}.ac dt{font-size:14px}.ac dd span{margin-right:12px;display:inline-block}.ac em{font-style:normal;font-weight:600;color:var(--red)}.ac dd b{color:#655e4f;font-weight:400}
+.ac p{display:flex;gap:10px;padding:3px 0}.ac p>b{flex:none;min-width:26px;font:20px/1.1 Jua,sans-serif}
+.mk{padding:0 0 20px}.mk header{background:var(--s);display:flex;justify-content:space-between;align-items:end;padding:20px 24px;border-radius:16px;margin-bottom:14px}.mk h2{font-size:30px;line-height:1.2}.mk h3{font-size:20px;border-bottom:2px solid #1d1a16;padding:14px 0 4px;margin-bottom:8px;break-after:avoid}.mk .mc{break-inside:avoid;padding:6px 0 9px}
+.mk .grid{display:grid;grid-template-columns:repeat(10,1fr);border:2px solid #1d1a16;border-radius:14px;padding:10px 14px;gap:4px;margin-bottom:16px}.mk .grid b{color:#655e4f;font-weight:400}.mk .grid em{font-style:normal;font-weight:600;color:var(--red)}.mk .cols{columns:2;column-gap:26px}.mk .cols .ac{width:auto;padding-bottom:4px}

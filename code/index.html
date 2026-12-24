@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>코테 한 장씩</title>
+<meta name="description" content="코딩테스트 8주 계획, 달력 일정표, 할 일 목록, 다시 풀 문제, 공부 사이트 모음.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23c6e94b'/%3E%3Cpath d='M12 9l-7 7 7 7M20 9l7 7-7 7' fill='none' stroke='%231d1a16' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;min-width:0}h1,h2,h3,p,ul{margin:0}[hidden]{display:none!important}
+main{padding-block:24px 20px}.sh2{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;padding-bottom:14px;border-bottom:3px solid var(--ink)}.sh2>div:first-child{flex:1 1 260px}.sh2 h2{font-size:clamp(26px,4vw,36px);line-height:1.15}.sh2 p{color:var(--mut);margin-top:4px}
+.day{border:2px solid var(--ink);border-radius:16px;padding:16px 20px;margin-top:16px}.day h3{font-size:24px;line-height:1.2}:is(.day,.in1) h3 small{display:block;font-size:15px;color:var(--mut);margin-bottom:3px}.in1{padding:14px 0 4px}.in1+.in1{border-top:1px solid var(--line)}.in1 h3{font-size:20px}
+.li{list-style:none;padding:0;margin-top:8px}.li li{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding:7px 0}.li li:first-child{border-top:0}.li label{flex:1;display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer;font-size:17px}.li input{appearance:none;flex:none;margin:0;width:28px;height:28px;border:2px solid var(--ink);border-radius:8px;display:grid;place-items:center;cursor:pointer}.li input:checked{background:var(--s)}.li input:checked::after{content:"";width:15px;height:8px;border:solid #1d1a16;border-width:0 0 3.5px 3.5px;transform:translateY(-2px) rotate(-48deg)}.li .ok span{text-decoration:line-through;color:var(--mut)}.li a{color:var(--link);text-underline-offset:3px}.li small,.li em{color:var(--mut);font-size:14px;font-style:normal}.li button{font-size:14px!important;min-height:44px;padding:4px 12px;flex:none}
+.add{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.add input{flex:1 1 180px}.nx{margin:20px 0;color:var(--mut)}.nx b{color:var(--ink)}
+.tip{background:var(--soft);border-radius:16px;padding:16px 20px;margin-top:16px}.tip>b,.tip summary{font:20px Jua,sans-serif;cursor:pointer}.tip>b{cursor:auto}#set{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:end;margin-top:14px}#set>label{display:grid;gap:4px;font-size:15px}fieldset{border:0;padding:0;margin:0;display:flex;gap:6px;flex-wrap:wrap}legend{font-size:15px;padding:0 0 4px}.wd input{position:absolute;opacity:0;min-height:0!important}.wd span{display:grid;place-items:center;width:46px;height:46px;border:2px solid var(--ink);border-radius:12px;font:18px Jua,sans-serif;cursor:pointer;background:var(--bg)}.wd input:checked+span{background:var(--s);color:var(--on)}.wd input:focus-visible+span{outline:3px solid var(--red);outline-offset:2px}
+.mv{display:flex;gap:8px;flex-wrap:wrap}.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:16px}.cal em{text-align:center;font:16px Jua,sans-serif;color:var(--mut)}.cal button{min-height:96px!important;padding:6px 7px!important;display:flex;flex-direction:column;align-items:stretch;gap:3px;text-align:left;border:1.5px solid var(--line)!important;overflow:hidden}.cal b{font:17px/1.2 Jua,sans-serif}.cal i,.cal u{font:13px/1.3 "IBM Plex Sans KR",sans-serif;text-decoration:none;border-radius:6px;padding:2px 5px;background:var(--s);color:#1d1a16;overflow-wrap:anywhere}.cal u{background:var(--soft);color:var(--ink)}.cal i.ok,.cal u.ok{background:none;color:var(--mut);text-decoration:line-through}.cal .t{background:var(--red);color:var(--bg)}.cal button.td b{background:var(--ink);color:var(--bg);border-radius:9px;padding:2px 8px;width:fit-content}.cal button[aria-pressed=true]{border:2.5px solid var(--ink)!important;background:none!important;color:inherit!important}
+.wk{border-top:2px solid var(--ink);padding:4px 0}.wk summary{font-size:22px;min-height:54px;padding:12px 4px;cursor:pointer}.wk summary b{font-weight:400;background:var(--s);color:var(--on);border-radius:9px;padding:3px 11px;margin:0 6px}.wk summary small{float:right;color:var(--mut);font-size:16px}.wk .in1{padding-left:8px}.dt{color:var(--mut);padding:12px 0 0 8px;font-size:15px}.dt+.in1{padding-top:0}
+#sites{padding-block:30px 40px;border-top:3px solid var(--ink)}#sites h2{font-size:30px}#sites>p{color:var(--mut);margin-top:4px}#sites h3{font-size:20px;margin:24px 0 8px}.st{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}.st a{border:2px solid var(--ink);border-radius:16px;padding:14px 18px;text-decoration:none;color:inherit}.st a:hover{background:var(--soft)}.st b{font:400 21px/1.2 Jua,sans-serif;display:block}.st span{font-size:15px;color:var(--mut)}
+@media(max-width:640px){.cal{gap:3px}.cal button{min-height:66px!important;padding:4px!important}.cal i,.cal u{font-size:0;height:9px;padding:0}.cal .t{font-size:11px;height:auto;padding:0 2px}.day{padding:14px}.li li{flex-wrap:wrap}.li label{flex:1 1 200px}}
+</style></head><body>
+<script src="../tabs.js" data-lang="code"></script>
+<header class="top band"><div><h1>코테 한 장씩</h1><p id="st" role="status"></p></div></header>
+<nav id="tabs" class="band" aria-label="메뉴"></nav>
+<main class="band" id="app"></main>
+<section class="band" id="sites"><h2>공부하기 좋은 사이트</h2><p>처음이면 백준과 프로그래머스 두 곳으로 충분해요.</p>
+<h3>문제 풀기</h3><div class="st">
+<a href="https://www.acmicpc.net" target="_blank" rel="noopener"><b>백준 온라인 저지</b><span>유형별 문제가 가장 많아요. 2026년 11월 20일에 다시 열었어요.</span></a>
+<a href="https://school.programmers.co.kr/learn/challenges" target="_blank" rel="noopener"><b>프로그래머스</b><span>실제 시험과 비슷한 화면. 카카오 기출과 고득점 키트가 있어요.</span></a>
+<a href="https://swexpertacademy.com" target="_blank" rel="noopener"><b>SW Expert Academy</b><span>삼성 코딩테스트를 볼 거라면 여기서 연습해요.</span></a>
+<a href="https://softeer.ai" target="_blank" rel="noopener"><b>소프티어</b><span>현대자동차그룹이 운영해요. 현대차 쪽을 준비할 때 좋아요.</span></a>
+<a href="https://www.codetree.ai" target="_blank" rel="noopener"><b>코드트리</b><span>개념부터 순서대로 배우기 좋아요. 일부는 유료예요.</span></a>
+<a href="https://leetcode.com" target="_blank" rel="noopener"><b>LeetCode</b><span>영어 문제. 외국계 회사 면접 문제를 연습해요.</span></a></div>
+<h3>대회로 실력 올리기</h3><div class="st">
+<a href="https://atcoder.jp" target="_blank" rel="noopener"><b>AtCoder</b><span>문제가 깔끔한 일본 대회. ABC부터 시작해요.</span></a>
+<a href="https://codeforces.com" target="_blank" rel="noopener"><b>Codeforces</b><span>전 세계 사람들과 겨루는 대회. Div. 4, Div. 3부터 해요.</span></a></div>
+<h3>개념 보기</h3><div class="st">
+<a href="https://visualgo.net" target="_blank" rel="noopener"><b>VisuAlgo</b><span>정렬과 그래프가 움직이는 모습을 눈으로 봐요.</span></a>
+<a href="https://pythontutor.com" target="_blank" rel="noopener"><b>Python Tutor</b><span>C++, Java, 파이썬 코드가 한 줄씩 실행되는 걸 보여 줘요.</span></a>
+<a href="https://wikidocs.net/book/1" target="_blank" rel="noopener"><b>점프 투 파이썬</b><span>파이썬 문법을 처음부터 배우는 무료 책이에요.</span></a>
+<a href="https://sqlzoo.net" target="_blank" rel="noopener"><b>SQLZoo</b><span>SQL이 나오는 시험이라면 여기서 손으로 익혀요.</span></a></div></section>
+<footer class="band">일정과 할 일은 지금 쓰는 브라우저에만 저장돼요. 다른 기기로는 옮겨지지 않아요.</footer>
+<script src="plan.js"></script><script src="app.js"></script>
+</body></html>

@@ -1,17 +1,21 @@
-# 네 언어 학습지
+# 하루 한 장 학습지
 
-사이트 주소(GitHub Pages를 켠 뒤): https://chaehyun05.github.io/lan/
+사이트 주소(GitHub Pages를 켠 뒤): https://chaehyun05.github.io/hanjang/
 
 GitHub Pages 켜기: Settings → Pages → Source `Deploy from a branch`, Branch `main` / `(root)` → Save
 
-프랑스어, 일본어, 중국어, 스페인어 학습지 사이트입니다.
+외국어, 자격증, 코딩테스트, 기초 상식 학습지를 모은 사이트입니다. 첫 화면에서 과목을 고르면 오늘 분량을 PDF 하나로 받습니다.
 
-| 폴더 | 언어 |
+| 폴더 | 내용 |
 | --- | --- |
 | `fr/` | 프랑스어 |
 | `ja/` | 일본어 |
 | `zh/` | 중국어 |
 | `es/` | 스페인어 |
+| `info/` | 정처기(정보처리기사 필기) |
+| `fund/` | 투운사(투자자산운용사) |
+| `exam/` | 정처기와 투운사가 함께 쓰는 화면, 원고, PDF 만드는 도구 |
+| `code/` | 코테 8주 일정표와 할 일 (`plan.js`가 계획) |
 | `basic/` | 기초 상식 8과목 (`basic/README.md` 참고) |
 
 ## 여러 언어를 동시에 만들 때
@@ -23,3 +27,18 @@ GitHub Pages 켜기: Settings → Pages → Source `Deploy from a branch`, Branc
 - 루트의 `index.html`, `tabs.js`는 공용입니다. 바꾸기 전에 `git pull`을 하고, 다른 언어의 폴더와 기록은 덮어쓰지 않습니다.
 - 브라우저 저장 이름은 언어 코드로 시작합니다. 예: `fr20`, `ja-...`
 - 스페인어 파일은 처음에 루트에 있다가 모두 `es/`로 옮겼습니다. 스페인어를 고칠 때는 `es/` 안에서 고칩니다.
+- 모양은 루트의 `theme.css`가 모든 과목에 덮어씁니다. 과목 색은 `tabs.js`의 LANGS에서 정합니다. 기준은 중국어 페이지입니다.
+
+## 첫 화면의 ‘오늘 분량 받기’
+
+- `today.js`가 진도를 읽고 PDF를 묶습니다. 과목별 진도 저장 이름도 여기에 있습니다. 저장 이름을 바꾸면 첫 화면이 진도를 못 읽습니다.
+- `today-data.js`는 단원 이름과 PDF 쪽 번호 목록입니다. **단원이나 PDF 쪽수를 바꾸면 꼭 다시 만듭니다.**
+  `python3 tools/build_today.py` (Playwright, pypdf, Chrome 필요. `CHROME`에 Chrome 경로)
+
+## 정처기, 투운사 고치기
+
+원고는 `exam/tools/info`, `exam/tools/fund`에 있습니다. 고친 뒤 차례로 실행합니다.
+
+    python3 exam/tools/build_data.py
+    CHROME=크롬경로 FONTS=node_modules/@fontsource python3 exam/tools/build_pdf.py info   # 또는 fund
+    python3 tools/build_today.py
