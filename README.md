@@ -14,7 +14,9 @@ GitHub Pages 켜기: Settings → Pages → Source `Deploy from a branch`, Branc
 | `es/` | 스페인어 |
 | `info/` | 정처기(정보처리기사 필기) |
 | `fund/` | 투운사(투자자산운용사) |
-| `exam/` | 정처기와 투운사가 함께 쓰는 화면, 원고, PDF 만드는 도구 |
+| `com/` | 컴활(컴퓨터활용능력 1급 필기·실기), 실습 파일은 `com/files/` |
+| `han/` | 한능검(한국사능력검정시험 심화) |
+| `exam/` | 자격증 네 과목이 함께 쓰는 화면, 원고, PDF 만드는 도구 |
 | `code/` | 코테 8주 일정표와 할 일 (`plan.js`가 계획) |
 | `basic/` | 기초 상식 8과목 (`basic/README.md` 참고) |
 
@@ -35,10 +37,10 @@ GitHub Pages 켜기: Settings → Pages → Source `Deploy from a branch`, Branc
 - `today-data.js`는 단원 이름과 PDF 쪽 번호 목록입니다. **단원이나 PDF 쪽수를 바꾸면 꼭 다시 만듭니다.**
   `python3 tools/build_today.py` (Playwright, pypdf, Chrome 필요. `CHROME`에 Chrome 경로)
 
-## 정처기, 투운사 고치기
+## 자격증 과목 고치기
 
-원고는 `exam/tools/info`, `exam/tools/fund`에 있습니다. 고친 뒤 차례로 실행합니다.
+원고는 `exam/tools/` 아래 `info`, `fund`, `com`, `han`에 있습니다. 컴활 실습 문제의 수식이나 SQL을 고쳤으면 먼저 `python3 exam/tools/com/calc.py`로 답을 다시 계산합니다. 고친 뒤 차례로 실행합니다.
 
     python3 exam/tools/build_data.py
-    CHROME=크롬경로 FONTS=node_modules/@fontsource python3 exam/tools/build_pdf.py info   # 또는 fund
+    CHROME=크롬경로 FONTS=node_modules/@fontsource python3 exam/tools/build_pdf.py info   # 또는 fund, com, han
     python3 tools/build_today.py

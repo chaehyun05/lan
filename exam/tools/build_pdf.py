@@ -1,6 +1,6 @@
 """data.js 로 단원별 PDF(1쪽 학습지, 2쪽 정답 카드), 모의시험, 전체 PDF를 만듭니다.
     pip install playwright pypdf && playwright install chromium
-    python3 exam/tools/build_data.py && python3 exam/tools/build_pdf.py [info|fund]
+    python3 exam/tools/build_data.py && python3 exam/tools/build_pdf.py [info|fund|com|han]
 글꼴: FONTS 에 npm @fontsource 폴더(jua, ibm-plex-sans-kr)를 적으면 인터넷 없이 만듭니다."""
 import io, json, os, pathlib, sys, time
 from concurrent.futures import ThreadPoolExecutor
@@ -53,12 +53,12 @@ def run(k):
             g.evaluate('i=>{const m=EXAM.mocks[i];document.body.innerHTML=`<div class="flow">${EX.mock(EXAM,m)}</div><div class="flow">${EX.mockAns(EXAM,m)}</div>`}', i); g.evaluate(ready)
             put(f'mock-{i+1}.pdf', [g.pdf(**A4, prefer_css_page_size=True)], f'{name} 모의시험 {i+1}')
         if g.evaluate('!!EXAM.sum'):
-            g.evaluate('()=>{document.body.innerHTML=`<div class="flow sh sum" style="--s:${EXAM.color};height:auto;display:block;overflow:visible"><h2>공식과 숫자</h2>${EXAM.sum}</div>`}'); g.evaluate(ready)
-            put('sum.pdf', [g.pdf(**A4, prefer_css_page_size=True)], f'{name} 공식과 숫자')
+            g.evaluate('()=>{document.body.innerHTML=`<div class="flow sh sum" style="--s:${EXAM.color};height:auto;display:block;overflow:visible"><h2>${EXAM.sumT||`공식과 숫자`}</h2>${EXAM.sum}</div>`}'); g.evaluate(ready)
+            put('sum.pdf', [g.pdf(**A4, prefer_css_page_size=True)], f'{name} 요약')
         g.evaluate("""()=>{const E=EXAM,S=`style="--s:${E.color}"`;document.body.innerHTML=`<section class="cv" ${S}><div><h1>${E.name}<br>한 장씩</h1><p>${E.full} 학습지</p></div><ol>${E.parts.map(p=>`<li><span>${p.t}</span><span>${p.u.length}단원</span></li>`).join('')}${E.mocks.length?`<li><span>모의시험</span><span>${E.mocks.length}회</span></li>`:''}</ol></section>
 <section class="toc" ${S}><h2>차례</h2><div>${E.parts.map(p=>`<h3>${p.t}</h3>${p.u.map(u=>`<a href="#n${u.n}"><b>${u.n}</b><span>${u.t}</span></a>`).join('')}`).join('')}</div></section>
 ${E.parts.map(p=>p.u.map(u=>EX.unit(E,u).replace('<section','<section id="n'+u.n+'"')).join('')).join('')}
-${E.sum?`<div class="flow sh sum" style="--s:${E.color};height:auto;display:block;overflow:visible"><h2>공식과 숫자</h2>${E.sum}</div>`:''}
+${E.sum?`<div class="flow sh sum" style="--s:${E.color};height:auto;display:block;overflow:visible"><h2>${EXAM.sumT||`공식과 숫자`}</h2>${E.sum}</div>`:''}
 ${E.mocks.map(m=>`<div class="flow">${EX.mock(E,m)}</div>`).join('')}
 <div class="flow"><h2>정답과 풀이</h2><div class="two">${E.parts.flatMap(p=>p.u).map(u=>EX.card(E,u)).join('')}</div></div>${E.mocks.map(m=>`<div class="flow">${EX.mockAns(E,m)}</div>`).join('')}`}""")
         g.evaluate(ready); g.evaluate(prep)
@@ -68,4 +68,4 @@ ${E.mocks.map(m=>`<div class="flow">${EX.mock(E,m)}</div>`).join('')}
 
 
 if __name__ == '__main__':
-    for k in sys.argv[1:] or ('info', 'fund'): t = time.time(); run(k); print(round(time.time() - t), '초')
+    for k in sys.argv[1:] or ('info', 'fund', 'com', 'han'): t = time.time(); run(k); print(round(time.time() - t), '초')

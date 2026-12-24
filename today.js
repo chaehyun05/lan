@@ -5,12 +5,12 @@ const base=new URL('.',document.currentScript.src).href,D=TODAY_DATA;
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const day0=()=>{const n=new Date;return Math.round(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())/864e5)};
 // 과목마다 진도를 적는 곳: [저장 이름, 안쪽 이름, ‘끝냄’ 값]
-const REC={fr:['fr20','sec',day0],es:['lan-es-v1','cdone',()=>1],zh:['zh-sheet-v1','done',()=>true],ja:['ja-cfin',null,()=>1],info:['exam-info','done',()=>1],fund:['exam-fund','done',()=>1]};
+const REC={fr:['fr20','sec',day0],es:['lan-es-v1','cdone',()=>1],zh:['zh-sheet-v1','done',()=>true],ja:['ja-cfin',null,()=>1],info:['exam-info','done',()=>1],fund:['exam-fund','done',()=>1],com:['exam-com','done',()=>1],han:['exam-han','done',()=>1]};
 const rec=id=>REC[id]||['lan-basic-'+id,'done',()=>1];
 const isDone=(id,k)=>{const[f,p]=rec(id),o=get(f,{}),v=(p?o[p]:o)?.[k];return id==='ja'?!!v||get('ja-cscore',{})[k]>=80:v!=null&&v!==false};
 const put=(id,k,on)=>{const[f,p,v]=rec(id),o=get(f,{}),t=p?(o[p]??={}):o;if(on)t[k]=v();else delete t[k];set(f,o)};
 const units=id=>{const s=D[id];return id==='es'&&get('lan-es-v1',{}).path==='toc'?s.toc.map(i=>s.u[i]):s.u};
-const per=id=>REC[id]&&/info|fund/.test(id)?get('exam-'+id,{}).n||D[id].per:D[id].per;
+const per=id=>REC[id]&&/^(info|fund|com|han)$/.test(id)?get('exam-'+id,{}).n||D[id].per:D[id].per;
 const next=id=>{const U=units(id),r=U.filter(u=>!isDone(id,u[0]));return(r.length?r:U.slice(-per(id))).slice(0,per(id))};
 const count=id=>units(id).filter(u=>isDone(id,u[0])).length;
 let lib;const load=()=>window.PDFLib?Promise.resolve():lib??=new Promise((y,n)=>{const s=document.createElement('script');s.src=base+'basic/pdf-lib.min.js';s.onload=y;s.onerror=()=>{lib=null;n()};document.head.append(s)});

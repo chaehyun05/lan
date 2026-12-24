@@ -10,6 +10,8 @@
     { id: 'es', name: '스페인어', color: '#ffb066' },
     { id: 'info', name: '정처기', color: '#7fdccf' },
     { id: 'fund', name: '투운사', color: '#cbb8ff' },
+    { id: 'com', name: '컴활', color: '#ffa394' },
+    { id: 'han', name: '한능검', color: '#e8c48d' },
     { id: 'code', name: '코테', color: '#c6e94b' },
     { id: 'basic', name: '기초 상식', color: '#a9dc9b' }
   ];

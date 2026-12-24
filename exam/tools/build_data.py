@@ -1,4 +1,4 @@
-"""원고(info/, fund/)를 읽어 ../../info/data.js 와 ../../fund/data.js 를 만듭니다."""
+"""원고(info/, fund/)를 읽어 각 과목 폴더의 data.js 를 만듭니다."""
 import html, json, pathlib, random, re
 H = pathlib.Path(__file__).resolve().parent
 ROOT = H.parent.parent
@@ -25,7 +25,7 @@ def natural(o):  # 숫자처럼 순서가 있는 보기는 섞지 않음
 def balance(qs, seed):
     r = random.Random(seed); t = [i % 4 for i in range(len(qs))]; r.shuffle(t)
     for q, k in zip(qs, t):
-        if len(q['o']) != 4 or natural(q['o']): continue
+        if q.pop('keep', 0) or len(q['o']) != 4 or natural(q['o']): continue
         ok = q['o'][q['a']]; rest = [x for i, x in enumerate(q['o']) if i != q['a']]; r.shuffle(rest)
         rest.insert(k, ok); q['o'], q['a'] = rest, k
 
@@ -88,6 +88,34 @@ def write(e):
     print(e['id'], n, '단원', [len(m['q']) for m in e['mocks']], out.stat().st_size)
 
 
+def com():
+    import sys; sys.path.insert(0, str(H)); import com_parts as C
+    P, M, S = C.parts()
+    write(dict(id='com', name='컴활', full='컴퓨터활용능력 1급', color='#ffa394', per=4, parts=P, mocks=M, sum=S, sumT='암기노트', ph='캐시, VLOOKUP, 기본키',
+      about='쉬운 설명을 먼저 읽고 바로 확인하는 필기·실기 학습지',
+      guide='<p>필기는 3과목 60문항을 60분 동안 풀어요. 과목마다 8문항 이상, 모두 합쳐 36문항 이상 맞히면 합격이에요.</p><p>실기는 엑셀과 액세스를 45분씩 봐요. 두 과목 모두 70점을 넘어야 해요.</p><p>2027년 새 출제기준(Windows 11, Office 2021, 인공지능 추가)에 맞췄어요. 시험 날짜와 접수는 <a href="https://license.korcham.net" target="_blank" rel="noopener">대한상공회의소 자격평가사업단</a>에서 확인하세요.</p>',
+      files=[['엑셀 문제 파일', 'excel-practice.xlsx', '컴활1급 실기 엑셀 문제.xlsx'], ['엑셀 정답 파일', 'excel-answer.xlsx', '컴활1급 실기 엑셀 정답.xlsx'], ['피벗 원본', 'pivot.csv', '피벗원본.csv'], ['액세스 데이터', 'access-data.xlsx', '컴활1급 실기 액세스 데이터.xlsx'], ['실기 문제집 PDF', 'practical-book.pdf', '컴활1급 실기 문제집.pdf']]))
+
+
+def han():
+    MN = {p['n']: p for p in json.loads((H / 'han/mnemonic.json').read_text())}; P = {}
+    cl = lambda t: re.sub(r'^"(.*)"$', r'\1', t.strip())
+    for f in ('u1', 'u2'):
+        for blk in re.split(r'\n(?=@ )', (H / f'han/{f}.txt').read_text().strip()):
+            head, _, body = blk.partition('\n'); t, s, ref = [x.strip() for x in head[2:].split('|')]; a, ids = ref.split(':'); R = MN[int(a)]['rows']; I = []
+            for x in ids.split(','): lo, _, hi = x.partition('-'); I += range(int(lo), int(hi or lo) + 1)
+            tmp = H / f'_{f}.txt'; tmp.write_text(f'@ {t} | {s}\n{body}\n'); u = parse(tmp)[0]; tmp.unlink()
+            u['c'] = '<table class="mn"><tr><th>무엇</th><th>핵심</th><th>이렇게 외워요</th></tr>' + ''.join(f"<tr><td><b>{inline(R[i]['k'])}</b></td><td>{inline(R[i]['f'])}</td><td>{inline(cl(R[i]['mn'])).replace('<b>', '<strong>').replace('</b>', '</strong>')}</td></tr>" for i in I) + '</table>'
+            P.setdefault(int(a), []).append(u)
+    Y = json.loads((H / 'han/yesang.json').read_text())
+    br = lambda t: inline(t).replace('\n', '<br>')
+    mock = dict(t='예상문제 46', min=74, cut=[0], sec=[['한국사 전 시대', len(Y)]], q=[dict(q=br(y['q']) + (f'<div class="src">{br(y["src"])}</div>' if y.get('src') else ''), o=[inline(c) for c in y['ch']], a=y['ans'] - 1, x=inline(y['exp']['a'])) for y in Y])
+    write(dict(id='han', name='한능검', full='한국사능력검정시험 심화', color='#e8c48d', per=2, parts=[dict(t=MN[k]['title'], u=P[k]) for k in sorted(P)], mocks=[mock], sum='', ph='광개토대왕, 대동법, 신간회',
+      about='핵심과 외우는 말을 함께 읽고 바로 푸는 심화 학습지',
+      guide='<p>심화는 50문항을 80분 동안 풀어요. 80점 이상이면 1급, 70점 이상이면 2급, 60점 이상이면 3급이에요.</p><p>시험 날짜와 접수는 <a href="https://www.historyexam.go.kr" target="_blank" rel="noopener">한국사능력검정시험 누리집</a>에서 확인하세요.</p>',
+      links=[['기출 1,500문항 풀러 가기', 'https://chaehyun05.github.io/history/']]))
+
+
 def info():
     g = {}
     for f in ('q1', 'q2', 'q3', 'q4', 'm'): exec((H / f'info/{f}.py').read_text(), g)
@@ -120,4 +148,4 @@ def fund():
       guide='<p>3과목 100문항을 120분 동안 풀어요. 평균 60점 이상이면 합격인데, 한 과목이라도 40% 아래면 떨어져요(1과목 8개, 2과목 12개, 3과목 20개).</p><p>세법과 법규 숫자는 자주 바뀌어요. 시험 전에 최신 기본서로 다시 확인하세요.</p>'))
 
 
-if __name__ == '__main__': info(); fund()
+if __name__ == '__main__': info(); fund(); com(); han()

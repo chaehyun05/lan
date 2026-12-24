@@ -25,7 +25,7 @@ def main():
             g.goto(U + k + '/index.html', wait_until='domcontentloaded'); n, c, per, u = NAME[k]
             out[k] = dict(name=n, group='외국어', color=c, per=per, unit=u, href=k + '/index.html', u=g.evaluate(JS[k]))
             if k == 'es': o = [x[0] for x in out[k]['u']]; out[k]['toc'] = [o.index(i) for i in g.evaluate('()=>COURSE.path("toc").map(s=>s.id)')]
-        for k in ('info', 'fund'):
+        for k in ('info', 'fund', 'com', 'han'):
             E = json.loads(re.search(r'EXAM=(.*);\s*$', (R / k / 'data.js').read_text(), re.S)[1])
             out[k] = dict(name=E['name'], group='자격증', color=E['color'], per=E['per'], unit='단원', href=k + '/index.html',
                           u=[[u['n'], f"{u['n']}. {u['t']}", f"{k}/pdf/{u['n']:03d}.pdf", [0], 'card'] for q in E['parts'] for u in q['u']])
