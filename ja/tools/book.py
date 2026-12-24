@@ -8,7 +8,7 @@ KAN = r'[\u4e00-\u9fff々〆ヶ]'
 JA = re.compile(r'\{[^{}]+\}|[\u3040-\u30ff\u4e00-\u9fff々ー〇]+')
 h = lambda s: ''.join(chr(ord(c) - 96) if 'ァ' <= c <= 'ヶ' else c for c in s)
 FIX = json.load(open('readings.json', encoding='utf-8'))
-TOK = dict(zip('間 開く 様 方 的 未 諸 買 泳 遊 飲 燃 込む 何 鉢'.split(), 'あいだ あく さま かた てき み しょ か およ あそ の も こむ なに はち'.split()))
+TOK = dict(zip('間 開く 様 方 的 未 諸 買 泳 遊 飲 燃 込む 何 鉢 化 安 収 供 歳'.split(), 'あいだ あく さま かた てき み しょ か およ あそ の も こむ なに はち か やす しゅう きょう さい'.split()))
 WORDS, seen = {}, {}
 def split(sur, rd):
     """앞뒤 히라가나를 떼고 한자 부분에만 읽기를 단다"""
@@ -51,7 +51,7 @@ def hangul(k):
         if c in _K: out.append(_K[c])
         elif c in _V and out and '가' <= out[-1] <= '힣':
             b = ord(out[-1]) - 0xAC00; ini = b // 588; v = _V[c]
-            if k[i-1] in 'フヴ' and c in 'ァィェォ': ini = 18 if k[i-1] == 'フ' else 7; v = {'ァ': 9, 'ィ': 16, 'ェ': 15, 'ォ': 14}[c] if k[i-1] == 'フ' else v
+            if k[i-1] in 'フヴ' and c in 'ァィェォ': ini = 17 if k[i-1] == 'フ' else 7
             elif k[i-1] == 'ウ': v = {'ィ': 16, 'ェ': 15, 'ォ': 14, 'ァ': 9}.get(c, v)
             elif ini in (9, 14, 12) and c in 'ェ': v = 7 if ini == 9 else 5
             out[-1] = chr(0xAC00 + ini * 588 + v * 28)
@@ -73,17 +73,18 @@ def longv(k, verb=False):
         if p and (c == 'う' and p in 'ou' and not (verb and i == len(k) - 1) or c == 'い' and p in 'ei' or c == 'あ' and k[i-1] in 'かばさまは' and p == 'a' or c == 'お' and p == 'o' or c == 'え' and p == 'e'): o += 'ー'
         else: o += c
     return o
+SP = {'一人二個': 'ひとり にこ', '窓が開い': 'まどが あい', '気に入': 'きに い', 'お腹が空': 'おなかが す', '口を開く': 'くちを ひらく'}
 def pron(t):
     t = re.sub(r'\{([^:}]+):([^}]+)\}', r'\1', t); out, i, last, prev = [], 0, '', ' '; keys = sorted(FIX, key=len, reverse=True)
     while i < len(t):
         k = next((k for k in keys if t.startswith(k, i)), None)
-        if k: last = 'FIX'; prev = ' '; out.append(' ' + longv(FIX[k])); i += len(k); continue
+        if k: last = 'FIX'; prev = ' '; out.append(' ' + longv(SP.get(k, FIX[k]))); i += len(k); continue
         j = i + 1
         while j < len(t) and not any(t.startswith(k, j) for k in keys): j += 1
         for w in tag(t[i:j]):
             f = w.feature; s = w.surface; p = f.pos1 or ''
             r = longv(TOK[s]) if s in TOK else 'ッテ' if s == 'って' else (f.pron if re.search(r'[\u3040-\u9fff]', s) and f.pron and f.pron != '*' else s)
-            glue = p in ('助詞', '助動詞', '接尾辞', '補助記号', '記号') or last in ('お', 'ご') or (last == 'FIX' and (re.fullmatch(r'[ぁ-ん]{1,3}', s) or re.fullmatch(KAN, s))) or (p == '動詞' and (f.pos2 or '').startswith('非自立') and prev in ('て', 'で', 'V', 'ん')) or prev in '・「'
+            glue = (re.fullmatch('[一二三四五六七八九十百千万]+', prev) and re.search(KAN, s)) or p in ('助詞', '助動詞', '接尾辞', '補助記号', '記号') or last in ('お', 'ご') or (last == 'FIX' and (re.fullmatch(r'[ぁ-ん]{1,3}', s) or re.fullmatch(KAN, s))) or (p == '動詞' and (f.pos2 or '').startswith('非自立') and prev in ('て', 'で', 'V', 'ん')) or prev in '・「'
             out.append(('' if glue else ' ') + r); last = s if p == '接頭辞' or s in 'おご' else ''; prev = 'V' if p in ('動詞', '助動詞') else s
         i = j
     return re.sub(r' +', ' ', hangul(''.join(out)).replace('。', '.').replace('、', ', ').replace('？', '?').replace('！', '!')).strip()
