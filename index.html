@@ -1,15 +1,27 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>하루 두 장 스페인어</title>
-<meta name="description" content="왕초보부터 시작하는 28일 스페인어 학습지. 듣기, 퀴즈, 단어장, PDF 저장.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-26 -26 52 52'%3E%3Cpath fill='%231d4fa3' d='M-26-26h52v52h-52z'/%3E%3Cg fill='%23f4b62c'%3E%3Cpath id='a' d='M0 0C9-7 9-17 0-24C-9-17-9-7 0 0Z'/%3E%3Cuse href='%23a' transform='rotate(90)'/%3E%3Cuse href='%23a' transform='rotate(180)'/%3E%3Cuse href='%23a' transform='rotate(270)'/%3E%3C/g%3E%3C/svg%3E">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.css">
-<link rel="stylesheet" href="css/site.css"></head><body>
-<header class="top"><div class="wall" id="wall" aria-hidden="true"></div>
-<div class="band in"><div><h1>하루 두 장 스페인어</h1><p id="cnt" role="status"></p></div>
-<div class="acts"><a class="btn sun" id="dlToday">오늘 분량 PDF 저장</a><a class="btn wht" href="pdf/spanish-full.pdf" download="하루 두 장 스페인어 전체.pdf">전체 PDF 저장</a></div></div></header>
-<nav class="band tabs" id="tabs" aria-label="메뉴"></nav>
-<div class="band body" id="body"><aside id="side"></aside><main id="main" tabindex="-1"></main></div>
-<footer class="band"><p id="av" role="status"></p><p>진도와 단어장은 지금 쓰는 브라우저에만 저장돼요. 다른 기기로는 옮겨지지 않아요.</p></footer>
-<script src="js/data.js"></script><script src="js/book.js"></script><script src="js/app.js"></script>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>네 언어 학습지</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gothic+A1:wght@400;700&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#14243a;font:17px/1.6 'Gothic A1','Apple SD Gothic Neo','Noto Sans KR',sans-serif;word-break:keep-all}
+main{max-width:1000px;margin:auto;padding:36px 20px 60px}
+h1,h2{font-family:Jua,'Gothic A1',sans-serif;font-weight:400;line-height:1.1;margin:0}
+h1{font-size:clamp(34px,7vw,52px)}
+#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px;margin-top:26px}
+#cards a{display:flex;flex-direction:column;justify-content:space-between;min-height:190px;padding:22px 24px;border-radius:16px;background:var(--c);color:#fff;text-decoration:none}
+#cards a:focus-visible{outline:4px solid #ffb800;outline-offset:3px}
+#cards h2{font-size:34px}#cards p{margin:4px 0 0}#cards b{font:400 44px/1.15 Jua,'Hiragino Sans','Noto Sans SC',sans-serif}
+#cards .wait{background:#fff;color:#14243a;border:2px dashed #8492a5}
+</style></head><body>
+<script src="tabs.js"></script>
+<main><h1>네 언어 학습지</h1><p>공부할 언어를 고르세요.</p><div id="cards"></div></main>
+<script>
+{
+const HI={fr:['Bonjour !','fr'],ja:['こんにちは','ja'],zh:['你好','zh-CN'],es:['¡Hola!','es']};
+document.getElementById('cards').innerHTML=LAN_LANGS.map(l=>`<a id="${l.id}" href="${l.id}/index.html" style="--c:${l.color}"><b lang="${HI[l.id][1]}">${HI[l.id][0]}</b><span><h2>${l.name}</h2><p>학습지 열기</p></span></a>`).join('');
+if(location.protocol.startsWith('http'))for(const l of LAN_LANGS)fetch(l.id+'/index.html',{method:'HEAD'}).then(r=>{if(r.status!==404)return;const a=document.getElementById(l.id);a.className='wait';a.removeAttribute('href');a.querySelector('p').textContent='아직 만드는 중이에요'}).catch(()=>{});
+}
+</script>
 </body></html>

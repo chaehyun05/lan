@@ -1,21 +1,24 @@
-# 하루 두 장 스페인어
-
-왕초보부터 시작하는 28일 스페인어 학습지 사이트입니다.
+# 네 언어 학습지
 
 사이트 주소(GitHub Pages를 켠 뒤): https://chaehyun05.github.io/lan/
 
-## GitHub Pages 켜기
+GitHub Pages 켜기: Settings → Pages → Source `Deploy from a branch`, Branch `main` / `(root)` → Save
 
-저장소의 Settings → Pages → Source를 `Deploy from a branch`, Branch를 `main` / `(root)`로 고르고 저장합니다.
+프랑스어, 일본어, 중국어, 스페인어 학습지 사이트입니다.
 
-## 파일
+| 폴더 | 언어 |
+| --- | --- |
+| `fr/` | 프랑스어 |
+| `ja/` | 일본어 |
+| `zh/` | 중국어 |
+| `es/` | 스페인어 |
 
-| 파일 | 내용 |
-|---|---|
-| `js/data.js` | 단어, 문장, 문제, 대화, 알파벳 |
-| `js/book.js` | 문제집 쪽 모양 (사이트와 PDF가 함께 사용) |
-| `js/app.js`, `css/site.css` | 사이트 화면 |
-| `pdf/` | 저장용 PDF (전체, 날짜별, 단어장, 알파벳, 지갑 카드) |
-| `tools/build_pdf.py` | `js/data.js`를 바꾼 뒤 PDF를 다시 만드는 스크립트 |
+## 여러 언어를 동시에 만들 때
 
-글꼴: Pretendard, Patrick Hand (SIL OFL). PDF 합치기: pdf-lib (MIT).
+- 언어마다 자기 폴더 안의 파일만 바꿉니다. 시작 파일은 `폴더/index.html`입니다.
+- 위쪽 언어 탭은 `tabs.js`가 그립니다. 각 `index.html`의 `<body>` 바로 뒤에 넣습니다.
+  `<script src="../tabs.js" data-lang="ja"></script>`
+- 폴더에 `index.html`이 올라오면 탭과 첫 화면의 "준비 중" 표시는 저절로 사라집니다.
+- 루트의 `index.html`, `tabs.js`는 공용입니다. 바꾸기 전에 `git pull`을 하고, 다른 언어의 폴더와 기록은 덮어쓰지 않습니다.
+- 브라우저 저장 이름은 언어 코드로 시작합니다. 예: `fr20`, `ja-...`
+- 스페인어 파일은 처음에 루트에 있다가 모두 `es/`로 옮겼습니다. 스페인어를 고칠 때는 `es/` 안에서 고칩니다.
