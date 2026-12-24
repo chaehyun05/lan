@@ -459,7 +459,7 @@ W la condición=조건; el resultado=결과; necesitar=필요하다; ganar=벌�
 ? ‘비가 안 오면 산책할 거예요’|Si no llueve, daré un paseo.
 W conducir=운전하다 (중남미 manejar); siempre que=~하는 한; aprobar=합격하다; intentar=시도하다
 ## 가정과 가능성 표현
-> 현실과 다른 가정: **Si + 접속법 과거, 조건형**. 접속법 과거는 단순과거 ellos 꼴에서 -ron을 떼고 **-ra**: tuvieron → tuvie**ra**. 조건형은 **동사원형 + -ía**: hablaría, haría, podría.
+> 현실과 다른 가정: **Si + 접속법 과거, 조건형**. 접속법 과거는 단순과거 ellos 꼴에서 -ron을 떼고 **-ra**: tuvieron → tuvie**ra**. 조건형은 **동사원형 + -ía**: hablaría. 불규칙 어간은 단순미래와 같아요: haría, podría, tendría.
 T |yo|tú|él|nosotros|vosotros|ellos
 T 접속법 과거 tener|tuviera|tuvieras|tuviera|tuviéramos|tuvierais|tuvieran
 T 조건형 viajar|viajaría|viajarías|viajaría|viajaríamos|viajaríais|viajarían
@@ -508,7 +508,7 @@ W lleno=가득 찬; cantar=노래하다; lo que=~하는 것; la chica=여자(아
 > **quien(es)**는 사람에게만, 주로 전치사나 쉼표 뒤: la mujer **con quien** hablé. **donde**는 장소: la ciudad **donde** nací. 때는 **cuando**, 방법은 **como**.
 - La ciudad [donde] nací es pequeña.|내가 태어난 도시는 작아요.
 - El hombre con [quien] hablas es mi tío.|네가 이야기하는 남자는 내 삼촌이야.
-- [Quien] llega tarde, no entra.|늦게 오는 사람은 못 들어가요.
+- [Quien] llega tarde no entra.|늦게 오는 사람은 못 들어가요.
 - El restaurante [donde] cenamos era caro.|우리가 저녁을 먹은 식당은 비쌌어요.
 - Mis amigos, con [quienes] viajo, son de Chile.|같이 여행하는 친구들은 칠레 사람이에요.
 ? donde/quien: Es el parque ___ jugábamos.|donde
@@ -576,7 +576,7 @@ W alquilar=빌리다, 세놓다; el sello=우표, 도장; servir=내다, 쓸모 
 - [Dicen] que va a nevar.|눈이 온대요.
 - No se [puede] entrar.|들어갈 수 없어요.
 ? se로: La gente vive bien aquí.|Aquí se vive bien.
-? ‘한국에서는 집에서 신발을 벗어요’ (quitarse 대신 no llevar)|En Corea no se llevan zapatos en casa.
+? ‘한국에서는 집 안에서 신발을 신지 않아요’ (llevar)|En Corea no se llevan zapatos en casa.
 W la gente=사람들; cenar=저녁 먹다; nevar=눈이 오다; quitarse=벗다; decir=말하다
 ## 일반적인 사실과 규칙 설명
 > 사실은 현재형, 규칙은 **hay que, se debe, es obligatorio, está permitido/prohibido + 동사원형**. 통계는 **la mayoría de**(대부분), **el 30 % de**, **uno de cada tres**.

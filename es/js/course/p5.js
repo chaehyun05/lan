@@ -229,7 +229,7 @@ T 정리|total, bueno|en resumen, en conclusión
 ? 격식 있게: Así que no pudimos ir.|Por lo tanto, no pudimos ir.
 W asimismo=또한; no obstante=그렇지만; total=결국; con el fin de=~하기 위해; el conector=연결어
 ## 동사 활용 한눈에
-> 가장 많이 쓰는 불규칙 동사의 **yo 꼴**이에요. 이 줄만 외워도 나머지 인칭을 만들 수 있어요. 접속법 현재는 yo 현재에서, 접속법 과거는 단순과거 ellos에서 나와요.
+> 가장 많이 쓰는 불규칙 동사의 **yo 꼴**이에요. 나머지 인칭을 만드는 출발점이 돼요. 접속법 현재는 보통 yo 현재에서 나오고(ser, estar, ir, saber는 따로 외우세요), 접속법 과거는 단순과거 ellos에서 나와요.
 T 원형|현재|단순과거|미래|접속법 현재|과거분사
 T ser|soy|fui|seré|sea|sido
 T estar|estoy|estuve|estaré|esté|estado

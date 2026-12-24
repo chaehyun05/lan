@@ -45,9 +45,9 @@ W la audición=듣기 녹음, 청취; el segundo=초, 두 번째; la pregunta=�
 > **과제 1**: 짧은 글을 읽고 편지, 이메일, 게시글로 답하기, **100~120단어**. **과제 2**: 두 주제 중 하나를 골라 글쓰기, **130~150단어**. 너무 짧으면 점수를 거의 못 받아요. **지시문의 항목을 하나도 빠뜨리지 않는 것**이 가장 중요해요.
 T 순서|시간
 T 지시 항목에 번호 매기기|3분
-T 틀 짜기|5분
-T 쓰기|과제마다 18분
-T 검토 (성·수, 시제, 점)|5분
+T 틀 짜기|7분
+T 쓰기|과제마다 22분
+T 검토 (성·수, 시제, 점)|6분
 - En su [correo] debe saludar y despedirse.|이메일에서 인사와 맺음말을 써야 합니다.
 - [Cuente] qué ocurrió.|무슨 일이 있었는지 쓰세요.
 - [Exprese] su opinión.|의견을 쓰세요.
@@ -228,7 +228,7 @@ R 듣기|Mensajes de voz
 ? La chica llama para… a) pedir un favor. b) disculparse. c) dar una buena noticia.|c
 W el mensaje de voz=음성 메시지; la clínica=병원, 의원; no hace falta=필요 없다; celebrar=축하하다; recoger=데리러 가다
 ## 핵심 정보와 세부 내용 파악
-> 과제 4 유형. 여섯 사람이 같은 주제로 말해요. **문장의 뜻을 바꿔 말한 것**을 찾으세요.
+> 과제 4 유형. 실제 시험은 여섯 사람, 여기서는 네 사람이 같은 주제로 말해요. **문장의 뜻을 바꿔 말한 것**을 찾으세요.
 R 듣기|¿Cómo aprendiste a cocinar?
 | 1. Mis padres volvían tarde, así que con doce años ya hacía la cena para mis hermanos.
 | 2. Yo no sabía ni freír un huevo. Cuando me fui a estudiar fuera, llamaba a mi madre cada noche para preguntarle.
@@ -309,7 +309,7 @@ R 읽기|모범 글
 ? 비가 올 때의 대안은?|큰 교실 (el aula grande)
 ? 빈칸 (venir): Me gustaría que ___ todos.|vinierais / vinieran
 ! 어학원이 학생들에게 문화 활동 아이디어를 묻습니다. 활동 하나를 제안하고 이유, 장소, 준비물을 100~120단어로 쓰세요.
-W proponer=제안하다; el espacio=공간; el aula=교실; la actividad=활동; cada uno=각자
+W proponer=제안하다; el espacio=공간; el aula=교실 (여성 명사); la actividad=활동; cada uno=각자
 ## 작문 구조와 표현 정리
 > 시험 직전에 보는 표예요. 연결어를 **한 글에 6개쯤**, 겹치지 않게 쓰세요. 마지막 5분은 **성·수, 시제, 점, usted/tú 통일**만 확인하세요.
 T 쓰임|표현
@@ -365,7 +365,7 @@ W la natación=수영; el instituto=고등학교; el gimnasio=체육관; moverse
 ! 내 휴대폰 사진 한 장을 골라 일곱 문장으로 묘사하세요.
 W la foto=사진; el primer plano=앞쪽, 전경; al fondo=뒤쪽에; parecer=~처럼 보이다; mirar=바라보다; la imagen=이미지
 ## 주제에 대한 의견 말하기
-> 과제 2는 대화예요. **짧은 답 → 이유 → 예 → 되묻지 않고 마무리**. 동의를 구하면 자연스러워요. 생각할 시간: Es una pregunta interesante. Pues…
+> 과제 2는 대화예요. **짧은 답 → 이유 → 예 → 한 문장 정리** 순서로 말하세요. 생각할 시간: Es una pregunta interesante. Pues…
 - Es una pregunta [interesante].|재미있는 질문이네요.
 - [Depende] de la persona.|사람에 따라 달라요.
 - Yo [diría] que sí.|그렇다고 할 수 있겠어요.
@@ -405,7 +405,7 @@ W la agencia de viajes=여행사; económico=저렴한, 경제의; incluir=포�
 W servir para=~에 쓰이다; el ocio=여가; el paraguas=우산; la nevera=냉장고; lo contrario=반대; referirse a=뜻하다
 # 최종 모의시험
 ## 독해 모의시험
-> 실제보다 짧은 **축소판**이에요. 20분을 재고 푸세요. 10문제 중 7개 이상이면 안정권이에요. 전체 길이의 연습은 세르반테스 문화원이 공개하는 예시 시험지로 하세요.
+> 실제보다 짧은 **축소판**이에요. 20분을 재고 푸세요. 10문제 중 7개 이상을 목표로 하세요. 합격을 보장하는 점수는 아니에요. 전체 길이의 연습은 세르반테스 문화원이 공개하는 예시 시험지로 하세요.
 R 읽기|Texto 1. Un huerto en la azotea
 | Hace cinco años, los vecinos de un edificio del centro decidieron convertir la azotea, donde solo había antenas, en un huerto. Al principio participaban cuatro personas; hoy son veintidós. Cada familia cuida una parte y los domingos todos trabajan juntos.
 | «No producimos tanto como para dejar de ir al mercado», reconoce Teresa, la promotora, «pero ese nunca fue el objetivo». Lo que buscaban era conocerse. Antes, los vecinos apenas se saludaban en el ascensor. Ahora organizan cenas con lo que cultivan y los mayores enseñan a los niños.
@@ -419,7 +419,7 @@ R 읽기|Texto 2. Correo con huecos
 ? En la azotea antes había… a) un jardín. b) antenas. c) una terraza.|b
 ? En el proyecto participan ahora… a) cuatro personas. b) cinco familias. c) veintidós personas.|c
 ? El objetivo principal era… a) ahorrar dinero. b) vender verdura. c) conocerse mejor.|c
-? Según Teresa, la producción… a) no es suficiente para no comprar. b) es enorme. c) ha bajado.|a
+? Según Teresa, la producción… a) no basta para dejar de comprar. b) es enorme. c) ha bajado.|a
 ? Dos vecinos estaban en contra porque… a) era caro. b) temían problemas en sus casas. c) había ruido.|b
 ? Al final, uno de esos vecinos… a) se mudó. b) pagó el estudio. c) participa mucho.|c
 ? a) por b) para c) a|b

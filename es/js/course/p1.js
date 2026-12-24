@@ -176,7 +176,7 @@ W el tren=기차; la mesa=탁자; la luz=빛, 전등; caro=비싼; barato=싼
 ? 빈칸: Quiero ___ café y ___ botella de agua.|un, una
 W la puerta=문; el museo=박물관; el banco=은행; frío=차가운; caliente=뜨거운
 ## 형용사의 성·수 일치
-> 형용사는 명사의 **성과 수를 따라** 바뀌고 보통 **명사 뒤**에 와요. -e나 자음으로 끝나는 형용사는 수만 바뀌어요. bueno, malo, grande는 앞에 오면 buen, mal, gran이 돼요.
+> 형용사는 명사의 **성과 수를 따라** 바뀌고 보통 **명사 뒤**에 와요. -e나 자음으로 끝나는 형용사는 대개 수만 바뀌어요(국적과 -dor는 예외: española, trabajadora). bueno, malo는 **남성 단수** 앞에서 buen, mal이 되고, grande는 **남녀 단수** 앞에서 모두 gran이 돼요.
 T |단수|복수
 T 남성|un coche rojo|unos coches rojos
 T 여성|una casa roja|unas casas rojas
@@ -276,7 +276,7 @@ T tengo|tienes|tiene|tenemos|tenéis|tienen
 ? hay/está: ___ un banco en esta calle.|Hay
 ? hay/está: El banco ___ en esta calle.|está
 ? ‘저는 공부해야 해요’|Tengo que estudiar.
-W el hambre=배고픔; la sed=목마름; el sueño=졸음, 꿈; la prisa=서두름; el calor=더위; la farmacia=약국
+W el hambre=배고픔 (여성 명사); la sed=목마름; el sueño=졸음, 꿈; la prisa=서두름; el calor=더위; la farmacia=약국
 ## 주요 불규칙 동사
 > 세 가지로 묶어 외우세요. ① **yo만 불규칙**: hago, pongo, salgo, sé, conozco, doy. ② **가운데 모음이 바뀜**(nosotros, vosotros 제외): e→ie quiero, o→ue puedo, e→i pido. ③ **통째로**: ir.
 T |yo|tú|él|nosotros|vosotros|ellos
@@ -664,7 +664,7 @@ W cambiar=바꾸다; devolver=돌려주다; roto=망가진; el recibo=영수증;
 - ¿Dónde está la [caja]?|계산대가 어디예요?
 - ¿Puedo pagar con el [móvil]?|휴대폰으로 결제돼요?
 - [Necesito] una factura.|(회사용) 영수증이 필요해요.
-- Meta el [pin], por favor.|비밀번호를 눌러 주세요.
+- Introduzca el [pin], por favor.|비밀번호를 눌러 주세요.
 - No necesito [bolsa].|봉투는 필요 없어요.
 ? recibo와 factura의 차이는?|recibo는 일반 영수증, factura는 이름·세금 정보가 있는 정식 청구서
 ? ‘영수증 주시겠어요?’|¿Me da el recibo, por favor?

@@ -25,7 +25,7 @@ p:"<b>Soy</b>는 ‘나는 ~예요’예요. 주어 yo(나)는 보통 생략해�
 w:[["yo","요","나"],["tú","투","너"],["el nombre","엘 놈브레","이름"],["coreano","코레아노","한국 사람 (남)"],["coreana","코레아나","한국 사람 (여)"],["Corea","코레아","한국"]],
 s:[["¿Cómo te llamas?","코모 테 야마스?","이름이 뭐예요?"],["Me llamo Mina.","메 야모 미나","제 이름은 미나예요."],["Soy de Corea.","소이 데 코레아","한국에서 왔어요."],["Mucho gusto.","무초 구스토","만나서 반가워요."]],
 f:[["Me [llamo] Mina.","제 이름은 미나예요."],["[Soy] de Corea.","한국에서 왔어요."],["¿Cómo te [llamas]?","이름이 뭐예요?"],["Mucho [gusto].","만나서 반가워요."]],
-o:[["¿Cómo te llamas tú?","너는 이름이 뭐예요?"],["Hola, me llamo Mina.","안녕하세요, 제 이름은 미나예요."],["Yo soy de Corea.","저는 한국에서 왔어요."]],
+o:[["¿Cómo te llamas tú?","당신은 이름이 뭐예요?"],["Hola, me llamo Mina.","안녕하세요, 제 이름은 미나예요."],["Yo soy de Corea.","저는 한국에서 왔어요."]],
 d:[["N","¡Hola! ¿Cómo te llamas?","안녕! 이름이 뭐예요?"],["Y","Me llamo Mina.","제 이름은 미나예요."],["N","Yo soy Carlos. ¿De dónde eres?","저는 카를로스예요. 어디에서 왔어요?"],["Y","Soy de Corea.","한국에서 왔어요."],["N","¡Mucho gusto!","만나서 반가워요!"]]},
 {n:4,t:"못 알아들었을 때",g:"대화가 막혀도 다시 부탁하며 이어 갈 수 있어요.",
 p:"동사 앞에 <b>no</b>만 붙이면 부정문이 돼요. Entiendo(이해해요) → <b>No entiendo</b>(이해 못 해요). 오늘 문장 네 개는 여행에서 가장 자주 쓰게 되니 통째로 외우세요.",
@@ -148,10 +148,10 @@ d:[["N","¿Estás de vacaciones?","휴가로 왔어요?"],["Y","Sí, es mi prime
 {n:23,t:"좋아하는 것 나누기",g:"취미를 말하고 되물으며 수다를 이어 갈 수 있어요.",
 p:"11일차의 <b>Me gusta</b> 뒤에는 동사도 올 수 있어요. Me gusta <b>viajar</b>(여행하는 걸 좋아해요). 맞장구는 <b>¡A mí también!</b>(저도요!), 되묻기는 <b>¿Y a ti?</b>",
 w:[["viajar","비아하르","여행하다"],["comer","코메르","먹다"],["cocinar","코시나르","요리하다"],["la música","라 무시카","음악"],["la película","라 펠리쿨라","영화"],["mucho","무초","많이"]],
-s:[["¿Qué te gusta hacer?","케 테 구스타 아세르?","뭐 하는 걸 좋아해요?"],["Me gusta mucho viajar.","메 구스타 무초 비아하르","여행하는 걸 정말 좋아해요."],["¿Y a ti?","이 아 티?","너는요?"],["¡A mí también!","아 미 탐비엔!","저도요!"]],
-f:[["¿Qué te gusta [hacer]?","뭐 하는 걸 좋아해요?"],["Me gusta mucho [viajar].","여행하는 걸 정말 좋아해요."],["¡A mí [también]!","저도요!"],["¿Y a [ti]?","너는요?"]],
+s:[["¿Qué te gusta hacer?","케 테 구스타 아세르?","뭐 하는 걸 좋아해요?"],["Me gusta mucho viajar.","메 구스타 무초 비아하르","여행하는 걸 정말 좋아해요."],["¿Y a ti?","이 아 티?","당신은요?"],["¡A mí también!","아 미 탐비엔!","저도요!"]],
+f:[["¿Qué te gusta [hacer]?","뭐 하는 걸 좋아해요?"],["Me gusta mucho [viajar].","여행하는 걸 정말 좋아해요."],["¡A mí [también]!","저도요!"],["¿Y a [ti]?","당신은요?"]],
 o:[["Me gusta mucho la música.","음악을 정말 좋아해요."],["No me gusta mucho cocinar.","요리하는 건 별로 안 좋아해요."],["¿Te gusta la comida coreana?","한국 음식 좋아해요?"]],
-d:[["N","¿Qué te gusta hacer?","뭐 하는 걸 좋아해요?"],["Y","Me gusta mucho viajar. ¿Y a ti?","여행하는 걸 정말 좋아해요. 너는요?"],["N","A mí me gusta la música.","저는 음악을 좋아해요."],["Y","¡A mí también!","저도요!"],["N","Me gusta mucho el K-pop.","저는 K팝을 정말 좋아해요."],["Y","¿Te gusta la comida coreana?","한국 음식 좋아해요?"]]},
+d:[["N","¿Qué te gusta hacer?","뭐 하는 걸 좋아해요?"],["Y","Me gusta mucho viajar. ¿Y a ti?","여행하는 걸 정말 좋아해요. 당신은요?"],["N","A mí me gusta la música.","저는 음악을 좋아해요."],["Y","¡A mí también!","저도요!"],["N","Me gusta mucho el K-pop.","저는 K팝을 정말 좋아해요."],["Y","¿Te gusta la comida coreana?","한국 음식 좋아해요?"]]},
 {n:24,t:"어제 뭐 했어요?",g:"여행에서 한 일을 과거로 말할 수 있어요.",
 p:"과거형은 자주 쓰는 네 개만 통째로 외워요. <b>fui</b> 갔어요, <b>comí</b> 먹었어요, <b>vi</b> 봤어요, <b>compré</b> 샀어요. 끝소리를 세게 읽어 주세요.",
 w:[["ayer","아예르","어제"],["fui","푸이","(나는) 갔어요"],["comí","코미","(나는) 먹었어요"],["vi","비","(나는) 봤어요"],["compré","콤프레","(나는) 샀어요"],["la playa","라 플라야","해변"]],
@@ -162,10 +162,10 @@ d:[["N","¿Qué hiciste ayer?","어제 뭐 했어요?"],["Y","Ayer fui a la play
 {n:25,t:"앞으로의 계획",g:"내일 할 일을 말하고 상대 계획을 물을 수 있어요.",
 p:"미래는 <b>Voy a + 동사 원형</b>이면 끝이에요. Voy a comer(먹을 거예요), Voy a viajar(여행할 거예요). 상대에게는 <b>¿Vas a ~?</b>",
 w:[["ir","이르","가다"],["ver","베르","보다"],["visitar","비시타르","방문하다"],["esta noche","에스타 노체","오늘 밤"],["después","데스푸에스","그다음에, 나중에"],["el museo","엘 무세오","박물관, 미술관"]],
-s:[["Mañana voy a ir a Barcelona.","마냐나 보이 아 이르 아 바르셀로나","내일 바르셀로나에 갈 거예요."],["Voy a visitar un museo.","보이 아 비시타르 운 무세오","박물관을 갈 거예요."],["¿Qué vas a hacer mañana?","케 바스 아 아세르 마냐나?","내일 뭐 할 거예요?"],["Todavía no sé.","토다비아 노 세","아직 모르겠어요."]],
-f:[["Voy [a] comer paella.","파에야를 먹을 거예요."],["[Voy] a visitar un museo.","박물관을 갈 거예요."],["¿Qué [vas] a hacer mañana?","내일 뭐 할 거예요?"],["Todavía no [sé].","아직 모르겠어요."]],
+s:[["Mañana voy a ir a Barcelona.","마냐나 보이 아 이르 아 바르셀로나","내일 바르셀로나에 갈 거예요."],["Voy a visitar un museo.","보이 아 비시타르 운 무세오","박물관에 갈 거예요."],["¿Qué vas a hacer mañana?","케 바스 아 아세르 마냐나?","내일 뭐 할 거예요?"],["Todavía no sé.","토다비아 노 세","아직 모르겠어요."]],
+f:[["Voy [a] comer paella.","파에야를 먹을 거예요."],["[Voy] a visitar un museo.","박물관에 갈 거예요."],["¿Qué [vas] a hacer mañana?","내일 뭐 할 거예요?"],["Todavía no [sé].","아직 모르겠어요."]],
 o:[["Esta noche voy a ver una película.","오늘 밤 영화를 볼 거예요."],["Mañana voy a visitar la ciudad.","내일 도시를 둘러볼 거예요."],["Después voy a ir al hotel.","그다음에 호텔에 갈 거예요."]],
-d:[["N","¿Qué vas a hacer mañana?","내일 뭐 할 거예요?"],["Y","Voy a visitar un museo.","박물관을 갈 거예요."],["N","¿Y después?","그다음에는요?"],["Y","Todavía no sé. ¿Y tú?","아직 모르겠어요. 너는요?"],["N","Voy a ir a la playa.","저는 해변에 갈 거예요."],["Y","¡Qué bien!","좋네요!"]]},
+d:[["N","¿Qué vas a hacer mañana?","내일 뭐 할 거예요?"],["Y","Voy a visitar un museo.","박물관에 갈 거예요."],["N","¿Y después?","그다음에는요?"],["Y","Todavía no sé. ¿Y tú?","아직 모르겠어요. 당신은요?"],["N","Voy a ir a la playa.","저는 해변에 갈 거예요."],["Y","¡Qué bien!","좋네요!"]]},
 {n:26,t:"약속 잡기",g:"같이 하자고 제안하고 받아들이거나 거절할 수 있어요.",
 p:"<b>¿Quieres + 동사?</b>는 ‘~할래요?’, <b>¿Vamos a ~?</b>는 ‘~에 갈까요?’. 거절할 때는 No만 하지 말고 <b>Lo siento, no puedo</b>라고 하면 부드러워요.",
 w:[["juntos","훈토스","함께"],["claro","클라로","물론이죠"],["vale","발레","좋아요, 오케이 (스페인)"],["tomar algo","토마르 알고","뭐 좀 마시다"],["la plaza","라 플라사","광장"],["el teléfono","엘 텔레포노","전화"]],
@@ -181,7 +181,7 @@ f:[["¡[Ayuda], por favor!","도와주세요!"],["Me [duele] la cabeza.","머리
 o:[["Necesito un médico, por favor.","의사가 필요해요."],["Llame a un médico, por favor.","의사를 불러 주세요."],["Perdí mi cartera en el metro.","지하철에서 지갑을 잃어버렸어요."]],
 d:[["N","¿Está bien? ¿Qué le pasa?","괜찮으세요? 무슨 일이에요?"],["Y","Me duele el estómago.","배가 아파요."],["N","¿Necesita un médico?","의사가 필요하세요?"],["Y","Sí, por favor. Llame a un médico.","네, 부탁해요. 의사를 불러 주세요."],["N","¿Es alérgico a algo?","알레르기 있으세요?"],["Y","Sí, soy alérgico a los mariscos.","네, 해산물 알레르기가 있어요. (남)"]]},
 {n:28,test:4,t:"마지막 테스트",g:"옆자리 현지인과 처음부터 끝까지 대화해 봐요.",
-d:[["N","¡Hola! ¿De dónde eres?","안녕하세요! 어디에서 왔어요?"],["Y","Soy de Corea. Es mi primera vez aquí.","한국에서 왔어요. 여기 처음이에요."],["N","¿Qué hiciste ayer?","어제 뭐 했어요?"],["Y","Ayer fui a la playa. Me gustó mucho.","어제 해변에 갔어요. 정말 좋았어요."],["N","¿Qué vas a hacer mañana?","내일 뭐 할 거예요?"],["Y","Voy a visitar un museo. ¿Y tú?","박물관을 갈 거예요. 너는요?"],["N","Todavía no sé. ¿Quieres comer juntos?","아직 모르겠어요. 같이 밥 먹을래요?"],["Y","¡Claro! ¿A qué hora?","물론이죠! 몇 시에요?"]]}
+d:[["N","¡Hola! ¿De dónde eres?","안녕하세요! 어디에서 왔어요?"],["Y","Soy de Corea. Es mi primera vez aquí.","한국에서 왔어요. 여기 처음이에요."],["N","¿Qué hiciste ayer?","어제 뭐 했어요?"],["Y","Ayer fui a la playa. Me gustó mucho.","어제 해변에 갔어요. 정말 좋았어요."],["N","¿Qué vas a hacer mañana?","내일 뭐 할 거예요?"],["Y","Voy a visitar un museo. ¿Y tú?","박물관에 갈 거예요. 당신은요?"],["N","Todavía no sé. ¿Quieres comer juntos?","아직 모르겠어요. 같이 밥 먹을래요?"],["Y","¡Claro! ¿A qué hora?","물론이죠! 몇 시에요?"]]}
 ];
 // 알파벳 [글자, 이름, 이름 발음, 예시 단어, 발음, 뜻]
 const ALPHA=[

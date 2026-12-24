@@ -41,7 +41,7 @@ W don=~님 (남자 이름 앞); doña=~님 (여자 이름 앞); el licenciado=�
 > 고위 인사의 공식 존칭: 국왕 **Su Majestad**, 왕족 **Su Alteza**, 대사·장관 등 **Excelentísimo/a Señor/a (Excmo./Excma. Sr./Sra.)**, 대사 부를 때 **Su Excelencia**. 나라와 기관마다 규정이 다르니 **상대 기관에 확인**하는 것이 원칙이에요.
 - Su [Excelencia], es un honor.|각하, 영광입니다.
 - Su [Majestad] el rey.|국왕 폐하.
-- El [Excelentísimo] Señor Embajador de Chile.|주한 칠레 대사 각하. (소개)
+- El [Excelentísimo] Señor Embajador de Chile.|칠레 대사 각하. (소개)
 - ¿Cuál es el [tratamiento] correcto?|올바른 호칭은 무엇입니까?
 - Con el debido [respeto], señor ministro.|외람된 말씀이지만, 장관님.
 ? 약자를 풀어 쓰세요: Excma. Sra.|Excelentísima Señora
@@ -170,7 +170,7 @@ W previsto=예정된; el palacio=궁; el mediodía=정오; el almuerzo oficial=�
 ## 수행 중 대화와 설명
 > 문화재 설명은 **언제 지었는지, 무엇에 쓰였는지, 무엇이 특별한지** 세 가지면 충분해요: Fue construido en ~, Servía de ~, Lo más interesante es ~.
 R 읽기|El palacio Gyeongbokgung
-| Este palacio fue construido en 1395 y fue la residencia principal de los reyes de Joseon. Una gran parte se destruyó a finales del siglo XVI y se reconstruyó en el siglo XIX. Hoy es uno de los lugares más visitados de Seúl.
+| Este palacio fue construido en 1395 y fue el palacio principal al comienzo de la dinastía Joseon. Una gran parte se destruyó a finales del siglo XVI y se reconstruyó en el siglo XIX. Hoy es uno de los lugares más visitados de Seúl.
 - Fue [construido] en el siglo XIV.|14세기에 지어졌습니다.
 - Era la [residencia] de los reyes.|왕들의 거처였습니다.
 - Es uno de los lugares más [visitados].|가장 많이 찾는 곳 중 하나입니다.
@@ -292,7 +292,7 @@ W encargarse de=맡다; responsable=책임 있는, 책임자; consistir en=~으�
 - Enviaré el [acta] mañana.|내일 회의록을 보내겠습니다.
 ? ‘다음 회의는 언제입니까?’|¿Cuándo es la próxima reunión?
 ? ‘질문 있으신 분?’|¿Alguna pregunta?
-W el presupuesto=예산, 견적; el acta=회의록; la tarea=과제, 할 일; pendiente=미해결의; fijar=정하다; resumir=요약하다; el asunto=안건, 용건
+W el presupuesto=예산, 견적; el acta=회의록 (여성 명사); la tarea=과제, 할 일; pendiente=미해결의; fijar=정하다; resumir=요약하다; el asunto=안건, 용건
 ## 일정과 업무 조율
 > 마감 **el plazo / la fecha límite**, 급함 **urgente**, 우선순위 **la prioridad**. 부탁은 **¿Sería posible tenerlo para ~?**, 진행 상황은 **¿Cómo va ~?**
 - El [plazo] termina el viernes.|마감은 금요일입니다.
